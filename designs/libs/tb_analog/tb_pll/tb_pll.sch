@@ -234,6 +234,8 @@ N 850 -3740 850 -3710 {lab=VDD}
 N 850 -3710 860 -3710 {lab=VDD}
 N 850 -3710 850 -3610 {lab=VDD}
 N 850 -3610 860 -3610 {lab=VDD}
+N 260 -3720 260 -3700 {lab=GND}
+N 260 -3860 260 -3840 {lab=VDD}
 C {devices/code_shown.sym} 2110 -3820 0 0 {name=NGSPICE only_toplevel=true
 value=".control
 save all
@@ -331,3 +333,5 @@ spiceprefix=X
 m=1}
 C {gnd.sym} 880 -3560 0 0 {name=l9 lab=GND}
 C {vdd.sym} 880 -3760 0 0 {name=l10 lab=VDD}
+C {vdd.sym} 260 -3860 0 0 {name=l17 lab=VDD}
+C {gnd.sym} 260 -3700 0 0 {name=l18 lab=GND}

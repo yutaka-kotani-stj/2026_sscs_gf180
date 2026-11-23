@@ -166,6 +166,8 @@ N 120 -250 160 -250 {lab=CLK_IN}
 N 120 -210 160 -210 {lab=CLK_FB}
 N 60 -360 60 -340 {lab=GND}
 N 60 -440 60 -420 {lab=VDD}
+N 260 -310 260 -290 {lab=VDD}
+N 260 -170 260 -150 {lab=GND}
 C {devices/title.sym} 160 -30 0 0 {name=l5 author="Yutaka KOTANI"}
 C {devices/launcher.sym} 1045 -755 0 0 {name=h1
 descr="Click left mouse button here with CTRL key
@@ -224,3 +226,5 @@ C {lab_pin.sym} 120 -210 0 0 {name=p10 sig_type=std_logic lab=CLK_FB}
 C {gnd.sym} 60 -340 0 0 {name=l4 lab=GND}
 C {vsource.sym} 60 -390 0 0 {name=V3 value="3.3" savecurrent=false}
 C {vdd.sym} 60 -440 0 0 {name=l6 lab=VDD}
+C {vdd.sym} 260 -310 0 0 {name=l7 lab=VDD}
+C {gnd.sym} 260 -150 0 0 {name=l8 lab=GND}
