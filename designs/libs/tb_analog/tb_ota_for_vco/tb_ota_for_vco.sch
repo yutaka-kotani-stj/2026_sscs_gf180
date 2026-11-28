@@ -198,6 +198,10 @@ N 300 -620 300 -540 {lab=VDD}
 N 160 -460 200 -460 {lab=VIN_P}
 N 160 -420 200 -420 {lab=VIN_N}
 N 650 -340 650 -320 {lab=VIN_P}
+N 240 -360 240 -340 {lab=#net2}
+N 300 -360 300 -340 {lab=#net3}
+N 360 -360 360 -340 {lab=GND}
+N 300 -540 300 -520 {lab=VDD}
 C {devices/code_shown.sym} 860 -620 0 0 {name=NGSPICE only_toplevel=true
 value=".control
 save all
