@@ -24,7 +24,7 @@ L 4 100 -280 100 -220 {}
 L 4 100 -220 660 -220 {}
 L 4 660 -280 660 -220 {}
 B 2 1330 -1100 2040 -560 {flags=graph
-y1=1.0842022e-19
+y1=0
 ypos1=0
 ypos2=2
 divy=5
@@ -47,9 +47,9 @@ color=4
 node=i(vmeas)
 rawfile=$netlist_dir/tb_trans_gate_dc.raw
 x2=3.3
-y2=700u}
+y2=0.00112}
 B 2 1330 -560 2040 -20 {flags=graph
-y1=50
+y1=0
 ypos1=0
 ypos2=2
 divy=5
@@ -72,7 +72,7 @@ hilight_wave=0
 autoload=1
 rawfile=$netlist_dir/tb_trans_gate_dc.raw
 rainbow=1
-y2=150}
+y2=500}
 B 2 2070 -1100 2780 -560 {flags=graph
 ypos1=0
 ypos2=2
@@ -231,9 +231,20 @@ N 80 -500 80 -480 {lab=ENB}
 N 590 -880 630 -880 {lab=VDD}
 N 590 -880 590 -840 {lab=VDD}
 N 490 -780 510 -780 {lab=VIN}
-N 630 -780 650 -780 {lab=VOUT}
+N 630 -780 650 -780 {lab=#net2}
 N 590 -720 590 -680 {lab=GND}
 N 590 -680 630 -680 {lab=GND}
+N 930 -680 980 -680 {lab=EN}
+N 930 -720 930 -680 {lab=EN}
+N 930 -880 980 -880 {lab=ENB}
+N 930 -880 930 -840 {lab=ENB}
+N 870 -880 910 -880 {lab=VDD}
+N 910 -880 910 -840 {lab=VDD}
+N 990 -780 1010 -780 {lab=VOUT}
+N 850 -780 870 -780 {lab=#net2}
+N 910 -720 910 -680 {lab=GND}
+N 870 -680 910 -680 {lab=GND}
+N 650 -780 850 -780 {lab=#net2}
 C {devices/code_shown.sym} 730 -390 0 0 {name=NGSPICE only_toplevel=true
 value=".control
 save all
@@ -300,7 +311,7 @@ C {devices/lab_pin.sym} 520 -880 0 0 {name=l11 sig_type=std_logic lab=ENB}
 C {devices/lab_pin.sym} 630 -880 0 1 {name=l12 sig_type=std_logic lab=VDD}
 C {devices/lab_pin.sym} 630 -680 0 1 {name=l13 sig_type=std_logic lab=GND}
 C {devices/lab_pin.sym} 490 -780 0 0 {name=l14 sig_type=std_logic lab=VIN}
-C {devices/lab_pin.sym} 650 -780 0 1 {name=l15 sig_type=std_logic lab=VOUT}
+C {devices/lab_pin.sym} 1010 -780 0 1 {name=l15 sig_type=std_logic lab=VOUT}
 C {ammeter.sym} 640 -470 0 0 {name=Vmeas savecurrent=true spice_ignore=0}
 C {res.sym} 640 -390 0 0 {name=R1
 value=5k
@@ -314,3 +325,8 @@ C {devices/lab_pin.sym} 80 -500 0 0 {name=l17 sig_type=std_logic lab=ENB}
 C {gnd.sym} 80 -400 0 0 {name=l18 lab=GND}
 C {vsource.sym} 80 -450 0 0 {name=V4 value=0 savecurrent=false}
 C {libs/core_analog/trans_gate/trans_gate.sym} 570 -780 0 0 {name=x1}
+C {devices/lab_pin.sym} 980 -680 0 1 {name=l7 sig_type=std_logic lab=EN}
+C {devices/lab_pin.sym} 980 -880 0 1 {name=l19 sig_type=std_logic lab=ENB}
+C {devices/lab_pin.sym} 870 -880 0 0 {name=l20 sig_type=std_logic lab=VDD}
+C {devices/lab_pin.sym} 870 -680 0 0 {name=l22 sig_type=std_logic lab=GND}
+C {libs/core_analog/trans_gate/trans_gate.sym} 930 -780 0 1 {name=x2}
