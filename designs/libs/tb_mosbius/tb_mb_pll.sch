@@ -145,107 +145,7 @@ color=4
 node=VCOIN
 y1=0
 x2=5.3e-05}
-B 2 40 -2300 6680 -1760 {flags=graph
-y1=6.7762636e-21
-ypos1=0
-ypos2=2
-divy=5
-subdivy=4
-unity=1
-x1=3.3e-05
-divx=5
-subdivx=4
-
-unitx=1
-dataset=-1
-sim_type=tran
-logx=0
-logy=0
-legend=1
-x2=5.3e-05
-hilight_wave=-1
-autoload=1
-rawfile=$netlist_dir/tb_mb_pll_tran.raw
-rainbow=1
-color=4
-node=i(Vmeas)
-y2=0.0003}
-B 2 40 -1760 6680 -1220 {flags=graph
-y1=0
-ypos1=0
-ypos2=2
-divy=5
-subdivy=4
-unity=1
-x1=3.3e-05
-divx=5
-subdivx=4
-
-unitx=1
-dataset=-1
-sim_type=tran
-logx=0
-logy=0
-legend=1
-x2=5.3e-05
-hilight_wave=-1
-autoload=1
-rawfile=$netlist_dir/tb_mb_pll_tran.raw
-rainbow=1
-color=4
-node=i(Vmeas1)
-y2=20u}
-B 2 40 -1220 6680 -680 {flags=graph
-y1=0
-ypos1=0
-ypos2=2
-divy=5
-subdivy=4
-unity=1
-x1=3.3e-05
-divx=5
-subdivx=4
-
-unitx=1
-dataset=-1
-sim_type=tran
-logx=0
-logy=0
-legend=1
-x2=5.3e-05
-hilight_wave=-1
-autoload=1
-rawfile=$netlist_dir/tb_mb_pll_tran.raw
-rainbow=1
-color=4
-node=i(Vmeas2)
-y2=0.00042}
-B 2 40 -680 6680 -140 {flags=graph
-y1=0
-ypos1=0
-ypos2=2
-divy=5
-subdivy=4
-unity=1
-x1=3.3e-05
-divx=5
-subdivx=4
-
-unitx=1
-dataset=-1
-sim_type=tran
-logx=0
-logy=0
-legend=1
-x2=5.3e-05
-hilight_wave=-1
-autoload=1
-rawfile=$netlist_dir/tb_mb_pll_tran.raw
-rainbow=1
-color=4
-node=i(Vmeas3)
-y2=0.000672}
-T {PLL} 610 -6445 0 0 1 1 {}
+T {PLL} 50 -6375 0 0 1 1 {}
 T {TRAN analysis} 280 -5130 0 0 0.8 0.8 {}
 N 3340 -5570 3340 -5550 {lab=GND}
 N 3420 -5570 3420 -5550 {lab=GND}
@@ -339,14 +239,17 @@ N 490 -6010 490 -5980 {lab=ROW7}
 N 490 -5920 490 -5890 {lab=DOWN}
 N 630 -6010 630 -5980 {lab=ROW3}
 N 630 -5920 630 -5890 {lab=VCOIN}
-N 2480 -5940 2520 -5940 {lab=#net2}
+N 2480 -5940 2520 -5940 {lab=ROW12}
 N 2960 -5810 2960 -5250 {lab=ROW1}
 N 2860 -5250 2960 -5250 {lab=ROW1}
 N 1780 -5620 1860 -5620 {lab=ROW10}
-N 1680 -5620 1720 -5620 {lab=#net3}
-N 1670 -5380 1710 -5380 {lab=#net4}
+N 1680 -5620 1720 -5620 {lab=ROW10}
 N 1770 -5380 1870 -5380 {lab=ROW11}
-N 620 -6220 660 -6220 {lab=#net5}
+N 620 -6220 660 -6220 {lab=ROW9}
+N 660 -6220 720 -6220 {lab=ROW9}
+N 2420 -5940 2480 -5940 {lab=ROW12}
+N 1720 -5620 1780 -5620 {lab=ROW10}
+N 1680 -5380 1770 -5380 {lab=ROW11}
 C {devices/code_shown.sym} 3670 -5790 0 0 {name=NGSPICE only_toplevel=true
 value=".control
 save all
@@ -479,7 +382,6 @@ m=1
 }
 C {devices/lab_pin.sym} 630 -5890 0 0 {name=l34 sig_type=std_logic lab=VCOIN}
 C {devices/lab_pin.sym} 630 -6010 0 0 {name=l40 sig_type=std_logic lab=ROW3}
-C {ammeter.sym} 2450 -5940 1 0 {name=Vmeas savecurrent=true spice_ignore=0}
 C {gnd.sym} 3420 -5550 0 0 {name=l42 lab=GND}
 C {gnd.sym} 3340 -5550 0 0 {name=l43 lab=GND}
 C {gnd.sym} 1500 -5280 0 0 {name=l4 lab=GND}
@@ -492,9 +394,6 @@ C {gnd.sym} 1420 -5900 0 0 {name=l17 lab=GND}
 C {gnd.sym} 1000 -5900 0 0 {name=l19 lab=GND}
 C {gnd.sym} 980 -6130 0 0 {name=l24 lab=GND}
 C {gnd.sym} 440 -6120 0 0 {name=l25 lab=GND}
-C {ammeter.sym} 1750 -5620 1 0 {name=Vmeas1 savecurrent=true spice_ignore=0}
-C {ammeter.sym} 1740 -5380 1 0 {name=Vmeas2 savecurrent=true spice_ignore=0}
-C {ammeter.sym} 690 -6220 1 0 {name=Vmeas3 savecurrent=true spice_ignore=0}
 C {libs/core_mosbius/mb_scdac0.sym} 440 -6220 0 0 {name=x2 IBIAS=100u}
 C {libs/core_mosbius/mb_scdac1.sym} 1500 -5620 0 0 {name=x3 IBIAS=15u}
 C {libs/core_mosbius/mb_scdac2.sym} 1500 -5380 0 0 {name=x4 IBIAS=246u}

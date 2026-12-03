@@ -27,7 +27,7 @@ ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-2e-06
+x1=3.3802433e-05
 divx=5
 subdivx=4
 
@@ -43,16 +43,16 @@ rawfile=$netlist_dir/tb_pll_tran.raw
 rainbow=1
 color=4
 node=CLK_IN
-y1=0
-x2=1.8e-05}
+y1=1.110223e-16
+x2=4.6934928e-05}
 B 2 40 -2820 6680 -2280 {flags=graph
-y1=-0.8
+y1=0
 ypos1=0
 ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-2e-06
+x1=3.3802433e-05
 divx=5
 subdivx=4
 
@@ -62,14 +62,15 @@ sim_type=tran
 logx=0
 logy=0
 legend=1
-x2=1.8e-05
+x2=4.6934928e-05
 hilight_wave=0
 autoload=1
 rawfile=$netlist_dir/tb_pll_tran.raw
 rainbow=1
 color=4
 node=OSCOUT
-y2=3.2}
+y2=4
+vlegend=1}
 B 2 40 -2280 6680 -1720 {flags=graph
 y2=3.3
 ypos1=0
@@ -77,7 +78,7 @@ ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-2e-06
+x1=3.3802433e-05
 divx=5
 subdivx=4
 
@@ -94,7 +95,7 @@ rainbow=1
 color=4
 node=UP
 y1=0
-x2=1.8e-05}
+x2=4.6934928e-05}
 B 2 40 -1720 6680 -1180 {flags=graph
 y1=0
 ypos1=0
@@ -102,7 +103,7 @@ ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-2e-06
+x1=3.3802433e-05
 divx=5
 subdivx=4
 
@@ -112,7 +113,7 @@ sim_type=tran
 logx=0
 logy=0
 legend=1
-x2=1.8e-05
+x2=4.6934928e-05
 hilight_wave=0
 autoload=1
 rawfile=$netlist_dir/tb_pll_tran.raw
@@ -127,7 +128,7 @@ ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-2e-06
+x1=3.3802433e-05
 divx=5
 subdivx=4
 
@@ -144,7 +145,7 @@ rainbow=1
 color=4
 node=VCOIN
 y1=0
-x2=1.8e-05}
+x2=4.6934928e-05}
 B 2 40 -620 6680 -80 {flags=graph
 y1=200u
 ypos1=0
@@ -152,7 +153,7 @@ ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-2e-06
+x1=3.3802433e-05
 divx=5
 subdivx=4
 
@@ -162,7 +163,7 @@ sim_type=tran
 logx=0
 logy=0
 legend=1
-x2=1.8e-05
+x2=4.6934928e-05
 hilight_wave=0
 autoload=1
 rawfile=$netlist_dir/tb_pll_tran.raw
@@ -170,7 +171,7 @@ rainbow=1
 color=4
 node=i(Vmeas1)
 y2=300u}
-T {PLL} 120 -4015 0 0 1 1 {}
+T {PLL} 130 -4085 0 0 1 1 {}
 T {TRAN analysis} 280 -3450 0 0 0.8 0.8 {}
 N 1780 -3600 1780 -3580 {lab=GND}
 N 1860 -3600 1860 -3580 {lab=GND}
@@ -228,12 +229,6 @@ N 880 -3580 880 -3560 {lab=GND}
 N 880 -3680 880 -3650 {lab=#net7}
 N 880 -3650 880 -3640 {lab=#net7}
 N 880 -3760 880 -3740 {lab=VDD}
-N 860 -3740 880 -3740 {lab=VDD}
-N 850 -3740 860 -3740 {lab=VDD}
-N 850 -3740 850 -3710 {lab=VDD}
-N 850 -3710 860 -3710 {lab=VDD}
-N 850 -3710 850 -3610 {lab=VDD}
-N 850 -3610 860 -3610 {lab=VDD}
 N 260 -3720 260 -3700 {lab=GND}
 N 260 -3860 260 -3840 {lab=VDD}
 C {devices/code_shown.sym} 2110 -3820 0 0 {name=NGSPICE only_toplevel=true
@@ -241,7 +236,7 @@ value=".control
 save all
 save currents
 * TRAN analysis
-tran 0.001u 20u
+tran 0.001u 100u
 write tb_pll_tran.raw
 .endc
 "}
@@ -303,7 +298,7 @@ footprint=1206
 device="ceramic capacitor"
 }
 C {gnd.sym} 720 -3540 0 0 {name=l14 lab=GND}
-C {isource.sym} 1100 -3650 0 0 {name=I0 value=246u}
+C {isource.sym} 1100 -3650 0 0 {name=I0 value=290u}
 C {gnd.sym} 1100 -3600 0 0 {name=l13 lab=GND}
 C {devices/lab_pin.sym} 1540 -3780 0 1 {name=l15 sig_type=std_logic lab=OSCOUT}
 C {vdd.sym} 1420 -3840 0 0 {name=l16 lab=VDD}
@@ -312,26 +307,26 @@ C {libs/core_analog/cco/cco.sym} 1420 -3780 0 0 {name=x4}
 C {libs/core_analog/ota_for_vco/ota_for_vco.sym} 1100 -3780 0 0 {name=x5}
 C {vdd.sym} 1100 -3880 0 0 {name=l25 lab=VDD}
 C {gnd.sym} 1160 -3680 0 0 {name=l26 lab=GND}
-C {isource.sym} 1040 -3650 0 0 {name=I2 value=15u}
+C {isource.sym} 1040 -3650 0 0 {name=I2 value=30u}
 C {gnd.sym} 1040 -3600 0 0 {name=l27 lab=GND}
 C {ammeter.sym} 1270 -3780 1 0 {name=Vmeas1 savecurrent=true spice_ignore=0}
 C {devices/lab_pin.sym} 140 -3800 0 0 {name=l30 sig_type=std_logic lab=CLK_IN}
 C {devices/lab_pin.sym} 800 -3840 0 1 {name=l1 sig_type=std_logic lab=VCOIN}
 C {devices/lab_pin.sym} 380 -3840 0 1 {name=l7 sig_type=std_logic lab=UP}
 C {devices/lab_pin.sym} 380 -3720 0 1 {name=l8 sig_type=std_logic lab=DOWN}
-C {symbols/ppolyf_u_3k.sym} 880 -3710 0 0 {name=R1
-W=1e-6
-L=1e-6
-model=ppolyf_u_3k
-spiceprefix=X
-m=1}
-C {symbols/ppolyf_u_3k.sym} 880 -3610 0 0 {name=R3
-W=1e-6
-L=1e-6
-model=ppolyf_u_3k
-spiceprefix=X
-m=1}
 C {gnd.sym} 880 -3560 0 0 {name=l9 lab=GND}
 C {vdd.sym} 880 -3760 0 0 {name=l10 lab=VDD}
 C {vdd.sym} 260 -3860 0 0 {name=l17 lab=VDD}
 C {gnd.sym} 260 -3700 0 0 {name=l18 lab=GND}
+C {res.sym} 880 -3710 0 0 {name=R1
+value=2.2k
+footprint=1206
+device=resistor
+m=1
+}
+C {res.sym} 880 -3610 0 0 {name=R3
+value=2.2k
+footprint=1206
+device=resistor
+m=1
+}

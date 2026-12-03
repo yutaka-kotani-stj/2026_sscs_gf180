@@ -1,0 +1,247 @@
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/tb_mosbius/tb_mb_pll.sch
+.subckt tb_mb_pll
+
+V1 VDD GND 3.3
+V2 CLK_IN GND dc 1.65 ac 1 sin(1.65 1 10.7Meg 0 0 0)
+x1 ROW6 ROW0 ROW1 ROW7 GND VDD mb_pfd
+x6 VDD GND ROW6 ROW7 ROW3 ROW8 mb_charge_pump
+x7 VDD ROW9 ROW8 GND mb_current_mirror
+R4 net1 GND 8.10k
+C3 ROW3 net1 589p
+C4 ROW3 GND 73.6p
+XR5 ROW2 VDD VDD ppolyf_u_3k r_width=1e-6 r_length=1e-6
+XR6 GND ROW2 VDD ppolyf_u_3k r_width=1e-6 r_length=1e-6
+x9 ROW2 ROW3 ROW12 GND VDD ROW10 ROW11 mb_ota_for_vco
+x10 VDD GND ROW12 ROW1 mb_cco
+R1 ROW0 CLK_IN 1m
+R2 ROW1 OSCOUT 1m
+R3 ROW6 UP 1m
+R7 ROW7 DOWN 1m
+R8 ROW3 VCOIN 1m
+x2 VDD GND ROW9 mb_scdac0 IBIAS=100u
+x3 VDD GND ROW10 mb_scdac1 IBIAS=15u
+x4 VDD GND ROW11 mb_scdac2 IBIAS=246u
+**** begin user architecture code
+
+.control
+save all
+save currents
+* TRAN analysis
+tran 0.001u 100u
+write tb_mb_pll_tran.raw
+.endc
+
+
+
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+* .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
+.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+
+**** end user architecture code
+.ends
+
+* expanding   symbol:  libs/core_mosbius/mb_pfd.sym # of pins=6
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_pfd.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_pfd.sch
+.subckt mb_pfd COL2 COL0 COL1 COL3 VSS VDD
+*.PININFO COL2:O COL3:O COL0:I COL1:I VDD:I VSS:I
+x4 net1 net3 net4 net2 VSS VDD pfd
+x5 VDD VSS net2 VSS COL3 VDD trans_gate
+x6 VDD VSS net1 VSS COL2 VDD trans_gate
+x1 VDD VSS net4 VSS COL1 VDD trans_gate
+x2 VDD VSS net3 VSS COL0 VDD trans_gate
+.ends
+
+
+* expanding   symbol:  libs/core_mosbius/mb_charge_pump.sym # of pins=6
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_charge_pump.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_charge_pump.sch
+.subckt mb_charge_pump VDD VSS COL5 COL6 COL7 COL4
+*.PININFO COL7:O COL4:I COL5:I VDD:I VSS:I COL6:I
+x6 VDD VSS net1 VSS COL7 VDD trans_gate
+x1 VDD VSS net2 VSS COL5 VDD trans_gate
+x2 VDD VSS net3 VSS COL4 VDD trans_gate
+x3 VDD VSS net2 net4 net1 net3 charge_pump
+x4 VDD VSS net4 VSS COL6 VDD trans_gate
+.ends
+
+
+* expanding   symbol:  libs/core_mosbius/mb_current_mirror.sym # of pins=4
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_current_mirror.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_current_mirror.sch
+.subckt mb_current_mirror VDD COL15 COL16 VSS
+*.PININFO COL16:O COL15:I VDD:I VSS:I
+x6 VDD VSS net1 VSS COL16 VDD trans_gate
+x2 VDD VSS net2 VSS COL15 VDD trans_gate
+x1 VDD net2 net1 current_mirror
+.ends
+
+
+* expanding   symbol:  libs/core_mosbius/mb_ota_for_vco.sym # of pins=7
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_ota_for_vco.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_ota_for_vco.sch
+.subckt mb_ota_for_vco COL9 COL8 COL12 VSS VDD COL10 COL11
+*.PININFO COL12:O COL8:I COL9:I VDD:I VSS:I COL10:I COL11:I
+x6 VDD VSS net5 VSS COL12 VDD trans_gate
+x1 VDD VSS net2 VSS COL9 VDD trans_gate
+x2 VDD VSS net1 VSS COL8 VDD trans_gate
+x4 VDD VSS net3 VSS COL10 VDD trans_gate
+x7 VDD VSS net4 VSS COL11 VDD trans_gate
+x3 net3 net2 net1 net5 VSS VDD net4 ota_for_vco
+.ends
+
+
+* expanding   symbol:  libs/core_mosbius/mb_cco.sym # of pins=4
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_cco.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_cco.sch
+.subckt mb_cco VDD VSS COL13 COL14
+*.PININFO COL14:O COL13:I VDD:I VSS:I
+x6 VDD VSS net1 VSS COL14 VDD trans_gate
+x2 VDD VSS net2 VSS COL13 VDD trans_gate
+x3 VDD VSS net2 net1 cco
+.ends
+
+
+* expanding   symbol:  libs/core_mosbius/mb_scdac0.sym # of pins=3
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_scdac0.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_scdac0.sch
+.subckt mb_scdac0 VDD VSS COL21  IBIAS=10u
+*.PININFO COL21:O VDD:I VSS:I
+x6 VDD VSS net1 VSS COL21 VDD trans_gate
+M8 net2 net2 VSS VSS nfet_03v3 L=1u W=64u nf=1
+I0 VDD net2 {IBIAS}
+M1 net1 net2 VSS VSS nfet_03v3 L=1u W=64u nf=1
+.ends
+
+
+* expanding   symbol:  libs/core_mosbius/mb_scdac1.sym # of pins=3
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_scdac1.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_scdac1.sch
+.subckt mb_scdac1 VDD VSS COL22  IBIAS=10u
+*.PININFO COL22:O VDD:I VSS:I
+x6 VDD VSS net1 VSS COL22 VDD trans_gate
+M8 net2 net2 VSS VSS nfet_03v3 L=1u W=64u nf=1
+I0 VDD net2 {IBIAS}
+M1 net1 net2 VSS VSS nfet_03v3 L=1u W=64u nf=1
+.ends
+
+
+* expanding   symbol:  libs/core_mosbius/mb_scdac2.sym # of pins=3
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_scdac2.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_mosbius/mb_scdac2.sch
+.subckt mb_scdac2 VDD VSS COL23  IBIAS=10u
+*.PININFO COL23:O VDD:I VSS:I
+x6 VDD VSS net1 VSS COL23 VDD trans_gate
+M8 net2 net2 VSS VSS nfet_03v3 L=1u W=64u nf=1
+I0 VDD net2 {IBIAS}
+M1 net1 net2 VSS VSS nfet_03v3 L=1u W=64u nf=1
+.ends
+
+
+* expanding   symbol:  libs/core_analog/pfd/pfd.sym # of pins=6
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/pfd/pfd.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/pfd/pfd.sch
+.subckt pfd UP CLK_IN CLK_FB DOWN VSS VDD
+*.PININFO UP:O DOWN:O CLK_IN:I CLK_FB:I VDD:I VSS:I
+x1 VDD net1 CLK_IN UP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+x2 VDD net1 CLK_FB DOWN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+x3 UP DOWN net1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__nand2_1
+.ends
+
+
+* expanding   symbol:  libs/core_analog/trans_gate/trans_gate.sym # of pins=6
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/trans_gate/trans_gate.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/trans_gate/trans_gate.sch
+.subckt trans_gate VNW VPW A ENB Y EN
+*.PININFO EN:I ENB:I VNW:B VPW:B Y:B A:B
+M1 A ENB Y VNW pfet_03v3 L=0.28u W=60u nf=1
+M2 A EN Y VPW nfet_03v3 L=0.28u W=20u nf=1
+.ends
+
+
+* expanding   symbol:  libs/core_analog/charge_pump/charge_pump.sym # of pins=6
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/charge_pump/charge_pump.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/charge_pump/charge_pump.sch
+.subckt charge_pump VDD VSS UP DOWN OUT IBIAS
+*.PININFO VDD:I VSS:I OUT:O IBIAS:I UP:I DOWN:I
+M1 IBIAS IBIAS VSS VSS nfet_03v3 L=0.28u W=25u nf=1
+M2 net1 net1 VDD VDD pfet_03v3 L=0.28u W=25u nf=1
+M4 net4 IBIAS VSS VSS nfet_03v3 L=0.28u W=25u nf=1
+M5 net3 net1 VDD VDD pfet_03v3 L=0.28u W=25u nf=1
+M6 OUT net2 net3 VDD pfet_03v3 L=0.28u W=25u nf=1
+M7 OUT DOWN net4 VSS nfet_03v3 L=0.28u W=25u nf=1
+M9 net1 IBIAS VSS VSS nfet_03v3 L=0.28u W=25u nf=1
+M3 VSS UP net2 VSS nfet_03v3 L=0.28u W=1u nf=1
+M8 VDD UP net2 VDD pfet_03v3 L=0.28u W=2u nf=1
+.ends
+
+
+* expanding   symbol:  libs/core_analog/current_mirror/current_mirror.sym # of pins=3
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/current_mirror/current_mirror.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/current_mirror/current_mirror.sch
+.subckt current_mirror VDD IB_IN IB_OUT
+*.PININFO VDD:I IB_IN:I IB_OUT:O
+M4 IB_IN IB_IN VDD VDD pfet_03v3 L=4u W=48u nf=1
+M7 IB_OUT IB_IN VDD VDD pfet_03v3 L=4u W=48u nf=1
+.ends
+
+
+* expanding   symbol:  libs/core_analog/ota_for_vco/ota_for_vco.sym # of pins=7
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/ota_for_vco/ota_for_vco.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/ota_for_vco/ota_for_vco.sch
+.subckt ota_for_vco IBKVCO VIN_N VIN_P OTA_OUT VSS VDD IBCEN
+*.PININFO IBKVCO:I VIN_N:I VIN_P:I OTA_OUT:O VSS:I VDD:I IBCEN:I
+M1 IBKVCO IBKVCO net4 net4 pfet_03v3 L=0.28u W=8u nf=1
+M2 net6 IBKVCO net3 net3 pfet_03v3 L=0.28u W=8u nf=1
+M3 net1 VIN_N net6 net6 pfet_03v3 L=4u W=12u nf=1
+M4 net2 VIN_P net6 net6 pfet_03v3 L=4u W=12u nf=1
+M8 net1 net1 VSS VSS nfet_03v3 L=4u W=12u nf=1
+M12 net2 net2 VSS VSS nfet_03v3 L=4u W=12u nf=1
+M13 net7 net1 VSS VSS nfet_03v3 L=4u W=4u nf=1
+M14 net5 net2 VSS VSS nfet_03v3 L=4u W=4u nf=1
+M15 net7 net7 VDD VDD pfet_03v3 L=4u W=12u nf=1
+M16 net5 net7 VDD VDD pfet_03v3 L=4u W=12u nf=1
+M5 net4 net4 VDD VDD pfet_03v3 L=0.28u W=8u nf=1
+M6 net3 net4 VDD VDD pfet_03v3 L=0.28u W=8u nf=1
+M7 net5 IBCEN net8 net8 pfet_03v3 L=0.28u W=30u nf=1
+M9 net8 net11 VDD VDD pfet_03v3 L=0.28u W=30u nf=1
+M10 net9 net9 VSS VSS nfet_03v3 L=0.28u W=10u nf=1
+M17 net10 net9 VSS VSS nfet_03v3 L=0.28u W=10u nf=1
+M19 IBCEN IBCEN net11 net11 pfet_03v3 L=0.28u W=30u nf=1
+M20 net11 net11 VDD VDD pfet_03v3 L=0.28u W=30u nf=1
+M11 net5 net5 net9 VSS nfet_03v3 L=0.28u W=10u nf=1
+M18 OTA_OUT net5 net10 VSS nfet_03v3 L=0.28u W=10u nf=1
+.ends
+
+
+* expanding   symbol:  libs/core_analog/cco/cco.sym # of pins=4
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/cco/cco.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/cco/cco.sch
+.subckt cco VDD VSS IBOSC OSCOUT
+*.PININFO VDD:I VSS:I IBOSC:I OSCOUT:O
+M1 out1_n out1_p net4 VSS nfet_03v3 L=0.28u W=20u nf=1
+M2 out1_p out1_n net5 VSS nfet_03v3 L=0.28u W=20u nf=1
+XC1 net5 net4 cap_mim_2f0fF c_width=34.32e-6 c_length=34.32e-6
+M5 net1 net3 VSS VSS nfet_03v3 L=0.28u W=10u nf=1
+M6 net2 net3 VSS VSS nfet_03v3 L=0.28u W=10u nf=1
+M4 out1_p net6 VDD VDD pfet_03v3 L=0.28u W=20u nf=1
+M3 out1_n net6 VDD VDD pfet_03v3 L=0.28u W=20u nf=1
+M9 net4 net7 net1 VSS nfet_03v3 L=0.28u W=10u nf=1
+M10 net5 net7 net2 VSS nfet_03v3 L=0.28u W=10u nf=1
+M13 net3 net3 VSS VSS nfet_03v3 L=0.28u W=10u nf=1
+M14 net7 net7 net3 VSS nfet_03v3 L=0.28u W=10u nf=1
+M15 net8 net6 VDD VDD pfet_03v3 L=0.28u W=20u nf=1
+M17 net6 net6 VDD VDD pfet_03v3 L=0.28u W=20u nf=1
+M8 OSCOUT out1_n VDD VDD pfet_03v3 L=0.28u W=32u nf=1
+M11 OSCOUT out1_n VSS VSS nfet_03v3 L=0.28u W=12u nf=1
+M7 net7 IBOSC net8 net8 pfet_03v3 L=0.28u W=20u nf=1
+M12 IBOSC IBOSC net6 net6 pfet_03v3 L=0.28u W=20u nf=1
+.ends
+
+.GLOBAL GND
