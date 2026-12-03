@@ -55,8 +55,8 @@ def encode_matrix(matrix_data: dict, max_rows: int, max_cols: int) -> str:
     return "".join(str(bit) for row in grid for bit in row)
 
 
-def encode_parameters(params_data: dict, schema: list, msb_first: bool = False) -> str:
-    """Convert parameters dictionary into a sequential bit string according to schema."""
+def encode_parameters(params_data: dict, schema: list) -> str:
+    """Convert parameters dictionary into an MSB-first sequential bit string according to schema."""
     param_bits = []
 
     for inst_name, param_name, bit_width, scale in schema:
@@ -75,42 +75,31 @@ def encode_parameters(params_data: dict, schema: list, msb_first: bool = False) 
             )
 
         bits = format(int_val, f"0{bit_width}b")
-        if not msb_first:
-            bits = bits[::-1]
         param_bits.append(bits)
 
     return "".join(param_bits)
 
 
-def format_bitstream_text(bit_string: str, msb_first: bool = False, padding: bool = True) -> str:
-    """Apply padding and byte-wise bit ordering to the bit string for text output."""
+def format_bitstream_text(bit_string: str, padding: bool = True, line_width: int = 8) -> str:
+    """Apply leading zero-padding to 8-bit boundary if enabled, and split into lines of `line_width` bits."""
     if padding:
         rem = len(bit_string) % 8
         if rem != 0:
-            bit_string = bit_string + ("0" * (8 - rem))
+            bit_string = ("0" * (8 - rem)) + bit_string
 
-    if msb_first:
-        return bit_string
-
-    # For LSB-first, reverse bits within each 8-bit chunk (including any partial chunk)
-    chunks = []
-    for i in range(0, len(bit_string), 8):
-        chunk = bit_string[i : i + 8]
-        chunks.append(chunk[::-1])
-
-    return "".join(chunks)
+    lines = [bit_string[i : i + line_width] for i in range(0, len(bit_string), line_width)]
+    return "\n".join(lines)
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate a text bitstream from JSON matrix and parameters (default: LSB-first / Matrix -> Parameters / padded)."
+        description="Generate an MSB-first text bitstream from JSON matrix and parameters (heading zero-padded /Matrix -> Parameters /  8-bit per line)."
     )
     parser.add_argument("input_json", type=Path, help="Path to input JSON file")
     parser.add_argument("-r", "--rows", type=int, required=True, help="Maximum number of rows (e.g., 16)")
     parser.add_argument("-c", "--cols", type=int, required=True, help="Maximum number of columns (e.g., 24)")
     parser.add_argument("-o", "--output", type=Path, default=Path("bitstream.txt"), help="Output text file path (default: bitstream.txt)")
-    parser.add_argument("--msb", action="store_true", help="Use MSB-first bit ordering")
-    parser.add_argument("--no-padding", action="store_true", help="Disable zero-padding to 8-bit boundary")
+    parser.add_argument("--no-padding", action="store_true", help="Disable heading zero-padding to 8-bit boundary")
 
     args = parser.parse_args()
     use_padding = not args.no_padding
@@ -120,29 +109,27 @@ def main():
 
     # 1. Encode each section into bit strings
     matrix_bits = encode_matrix(data.get("matrix", {}), args.rows, args.cols)
-    param_bits = encode_parameters(data.get("parameters", {}), PARAM_SCHEMA, msb_first=args.msb)
+    param_bits = encode_parameters(data.get("parameters", {}), PARAM_SCHEMA)
 
-    # 2. Concatenate sections (default: Matrix -> Parameters)
+    # 2. Concatenate sections (Matrix -> Parameters)
     raw_bit_string = matrix_bits + param_bits
 
-    # 3. Apply padding and bit ordering
-    final_bit_string = format_bitstream_text(
-        raw_bit_string, msb_first=args.msb, padding=use_padding
-    )
+    # 3. Apply leading padding and format into 8-bit lines
+    final_bit_text = format_bitstream_text(raw_bit_string, padding=use_padding, line_width=8)
+    out_bit_count = len(final_bit_text.replace("\n", ""))
 
     # 4. Save as text file
-    args.output.write_text(final_bit_string + "\n", encoding="utf-8")
+    args.output.write_text(final_bit_text + "\n", encoding="utf-8")
 
     # Print summary
-    bit_order = "MSB-first" if args.msb else "LSB-first"
-    pad_status = "Padded" if use_padding else "No padding"
+    pad_status = "Heading-padded" if use_padding else "No padding"
 
-    print(f"Generated: {args.output} ({bit_order} / Matrix -> Parameters / {pad_status})")
+    print(f"Generated: {args.output} (MSB-first / {pad_status} /  Matrix -> Parameters /8-bit lines)")
     print(f"  - Matrix:     {len(matrix_bits)} bits ({args.rows}x{args.cols})")
     print(f"  - Parameters: {len(param_bits)} bits (9-bit x {len(PARAM_SCHEMA)})")
     print(f"  - Raw length: {len(raw_bit_string)} bits")
-    print(f"  - Out length: {len(final_bit_string)} bits")
-    print(f"Bitstream: {final_bit_string}")
+    print(f"  - Out length: {out_bit_count} bits ({len(final_bit_text.splitlines())} lines)")
+    print(f"Bitstream:\n{final_bit_text}")
 
 
 if __name__ == "__main__":
