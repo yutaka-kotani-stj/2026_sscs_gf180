@@ -133,7 +133,6 @@ def parse_spice_mosbius(spice_path):
 def main():
     parser = argparse.ArgumentParser(description='Extract ROW matrix and IBIAS parameters from MOSbius SPICE netlist')
     parser.add_argument('input_spice', help='Input SPICE file path (.spice / .net)')
-    parser.add_argument('-o', '--output', default='mosbius_config.json', help='Output JSON file path')
     parser.add_argument('--separate', action='store_true', help='Save matrix and parameters into separate JSON files')
     args = parser.parse_args()
 
@@ -143,9 +142,9 @@ def main():
         return
 
     matrix_data, params_data = parse_spice_mosbius(input_path)
+    out_path = Path(f"{input_path.stem}.json")
 
     if args.separate:
-        out_path = Path(args.output)
         matrix_path = out_path.with_name(f"{out_path.stem}_matrix{out_path.suffix}")
         params_path = out_path.with_name(f"{out_path.stem}_params{out_path.suffix}")
 
@@ -160,9 +159,9 @@ def main():
             "matrix": matrix_data,
             "parameters": params_data
         }
-        with open(args.output, 'w', encoding='utf-8') as f:
+        with open(out_path, 'w', encoding='utf-8') as f:
             json.dump(combined_data, f, indent=2, ensure_ascii=False)
-        print(f"Extraction complete: Saved to {args.output}")
+        print(f"Extraction complete: Saved to {out_path}")
 
 if __name__ == '__main__':
     main()

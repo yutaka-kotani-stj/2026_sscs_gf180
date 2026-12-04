@@ -1,0 +1,60 @@
+{
+  "matrix": {
+    "ROW0": [
+      "COL0"
+    ],
+    "ROW1": [
+      "COL1",
+      "COL14"
+    ],
+    "ROW2": [
+      "COL9"
+    ],
+    "ROW3": [
+      "COL7",
+      "COL8"
+    ],
+    "ROW6": [
+      "COL2",
+      "COL5"
+    ],
+    "ROW7": [
+      "COL3",
+      "COL6"
+    ],
+    "ROW8": [
+      "COL4",
+      "COL16"
+    ],
+    "ROW9": [
+      "COL15",
+      "COL21"
+    ],
+    "ROW10": [
+      "COL10",
+      "COL22"
+    ],
+    "ROW11": [
+      "COL11",
+      "COL23"
+    ],
+    "ROW12": [
+      "COL12",
+      "COL13"
+    ]
+  },
+  "parameters": {
+    "x2": {
+      "subckt": "mb_scdac0",
+      "IBIAS": "100u"
+    },
+    "x3": {
+      "subckt": "mb_scdac1",
+      "IBIAS": "15u"
+    },
+    "x4": {
+      "subckt": "mb_scdac2",
+      "IBIAS": "246u"
+    }
+  }
+}
