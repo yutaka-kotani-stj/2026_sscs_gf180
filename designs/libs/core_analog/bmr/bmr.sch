@@ -20,20 +20,20 @@ V {}
 S {}
 F {}
 E {}
-L 4 50 -300 50 -240 {}
-L 4 50 -240 320 -240 {}
-L 4 320 -300 320 -240 {}
-L 4 340 -300 340 -240 {}
-L 4 340 -240 700 -240 {}
-L 4 700 -300 700 -240 {}
-L 4 720 -300 720 -240 {}
-L 4 720 -240 980 -240 {}
-L 4 980 -300 980 -240 {}
+L 4 60 -380 60 -320 {}
+L 4 60 -320 330 -320 {}
+L 4 330 -380 330 -320 {}
+L 4 350 -380 350 -320 {}
+L 4 350 -320 710 -320 {}
+L 4 710 -380 710 -320 {}
+L 4 730 -380 730 -320 {}
+L 4 730 -320 990 -320 {}
+L 4 990 -380 990 -320 {}
 T {Beta multiplier current reference} -60 -1100 0 0 1 1 {}
-T {Start up} 110 -220 0 0 0.6 0.6 {}
-T {Beta multiplier} 410 -220 0 0 0.6 0.6 {}
-T {Current mirror} 740 -220 0 0 0.6 0.6 {}
-T {Target: 64uA output} 700 -600 0 0 0.6 0.6 {}
+T {Start up} 120 -300 0 0 0.6 0.6 {}
+T {Beta multiplier} 420 -300 0 0 0.6 0.6 {}
+T {Current mirror} 750 -300 0 0 0.6 0.6 {}
+T {Target: 64uA output} 1060 -600 0 0 0.6 0.6 {}
 N 440 -760 440 -740 {lab=VDD}
 N 130 -710 140 -710 {lab=VDD}
 N 140 -780 140 -740 {lab=VDD}
@@ -94,9 +94,9 @@ N 600 -540 600 -480 {lab=#net4}
 N 440 -390 440 -380 {lab=VSS}
 N 140 -400 140 -380 {lab=VSS}
 N 780 -650 780 -640 {lab=64uA_OUT}
-N 860 -500 880 -500 {lab=VDD}
-N 860 -460 880 -460 {lab=VSS}
-N 860 -420 880 -420 {lab=64uA_OUT}
+N 1220 -500 1240 -500 {lab=VDD}
+N 1220 -460 1240 -460 {lab=VSS}
+N 1220 -420 1240 -420 {lab=64uA_OUT}
 N 600 -420 600 -380 {lab=VSS}
 N 560 -450 580 -450 {lab=VDD}
 N 560 -470 560 -450 {lab=VDD}
@@ -219,12 +219,12 @@ C {lab_pin.sym} 140 -380 0 0 {name=p1 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 440 -380 0 0 {name=p2 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 780 -640 0 0 {name=p4 sig_type=std_logic lab=64uA_OUT}
 C {lab_pin.sym} 140 -780 0 0 {name=p9 sig_type=std_logic lab=VDD}
-C {lab_pin.sym} 880 -420 0 1 {name=p10 sig_type=std_logic lab=64uA_OUT}
-C {lab_pin.sym} 880 -500 0 1 {name=p11 sig_type=std_logic lab=VDD}
-C {lab_pin.sym} 880 -460 0 1 {name=p12 sig_type=std_logic lab=VSS}
-C {ipin.sym} 860 -500 0 0 {name=p13 lab=VDD}
-C {ipin.sym} 860 -460 0 0 {name=p14 lab=VSS}
-C {opin.sym} 860 -420 0 1 {name=p15 lab=64uA_OUT}
+C {lab_pin.sym} 1240 -420 0 1 {name=p10 sig_type=std_logic lab=64uA_OUT}
+C {lab_pin.sym} 1240 -500 0 1 {name=p11 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 1240 -460 0 1 {name=p12 sig_type=std_logic lab=VSS}
+C {ipin.sym} 1220 -500 0 0 {name=p13 lab=VDD}
+C {ipin.sym} 1220 -460 0 0 {name=p14 lab=VSS}
+C {opin.sym} 1220 -420 0 1 {name=p15 lab=64uA_OUT}
 C {lab_pin.sym} 780 -780 0 0 {name=p16 sig_type=std_logic lab=VDD}
 C {lab_pin.sym} 440 -780 0 0 {name=p17 sig_type=std_logic lab=VDD}
 C {lab_pin.sym} 600 -780 0 0 {name=p18 sig_type=std_logic lab=VDD}

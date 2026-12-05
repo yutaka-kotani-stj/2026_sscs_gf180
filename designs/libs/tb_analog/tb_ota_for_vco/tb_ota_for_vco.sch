@@ -31,7 +31,7 @@ ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-0.495
+x1=0
 divx=5
 subdivx=4
 
@@ -41,7 +41,7 @@ sim_type=dc
 logx=0
 logy=0
 legend=1
-x2=2.805
+x2=3.3
 hilight_wave=0
 autoload=1
 rawfile=$netlist_dir/tb_ota_for_vco_dc.raw
@@ -56,7 +56,7 @@ ypos2=2
 divy=5
 subdivy=4
 unity=1
-x1=-0.495
+x1=0
 divx=5
 subdivx=4
 
@@ -68,7 +68,7 @@ node=i(dc_gain)
 logx=0
 logy=0
 legend=1
-x2=2.805
+x2=3.3
 hilight_wave=0
 autoload=1
 rawfile=$netlist_dir/tb_ota_for_vco_dc.raw
@@ -202,7 +202,7 @@ N 240 -360 240 -340 {lab=#net2}
 N 300 -360 300 -340 {lab=#net3}
 N 360 -360 360 -340 {lab=GND}
 N 300 -540 300 -520 {lab=VDD}
-C {devices/code_shown.sym} 860 -620 0 0 {name=NGSPICE only_toplevel=true
+C {devices/code_shown.sym} 890 -540 0 0 {name=NGSPICE only_toplevel=true
 value=".control
 save all
 save currents

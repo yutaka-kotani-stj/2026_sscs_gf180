@@ -45,8 +45,8 @@ x2=1u
 autoload=1
 y2=4
 rawfile=$netlist_dir/tb_cco_tran.raw
-}
-B 2 480 -530 1070 -70 {flags=graph
+hilight_wave=0}
+B 2 480 -560 1070 -100 {flags=graph
 y1=0
 ypos1=0
 ypos2=2
@@ -71,7 +71,8 @@ mode=Line
 x2=300u
 sim_type=freq
 rawfile=$netlist_dir/tb_cco_freq.raw
-y2=20Meg}
+y2=20Meg
+hilight_wave=-1}
 T {Current Controlled Oscillator} 30 -1190 0 0 1 1 {}
 T {Test circuits} 140 -230 0 0 0.6 0.6 {}
 N 100 -390 100 -370 {lab=VDD}

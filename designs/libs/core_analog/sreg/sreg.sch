@@ -57,15 +57,15 @@ N 400 -600 400 -530 {lab=CLK}
 N 400 -530 400 -520 {lab=CLK}
 N 120 -640 380 -640 {lab=RESET_N}
 N 380 -640 380 -480 {lab=RESET_N}
-N 960 -580 980 -580 {lab=RESET_N}
-N 960 -540 980 -540 {lab=CLK}
-N 960 -500 980 -500 {lab=D}
-N 960 -460 980 -460 {lab=CS_N}
-N 960 -660 980 -660 {lab=VDD}
-N 960 -620 980 -620 {lab=VSS}
-N 950 -420 980 -420 {lab=Q}
+N 1100 -580 1120 -580 {lab=RESET_N}
+N 1100 -540 1120 -540 {lab=CLK}
+N 1100 -500 1120 -500 {lab=D}
+N 1100 -460 1120 -460 {lab=CS_N}
+N 1100 -660 1120 -660 {lab=VDD}
+N 1100 -620 1120 -620 {lab=VSS}
+N 1090 -420 1120 -420 {lab=Q}
 N 620 -340 660 -340 {lab=OUT}
-N 950 -380 980 -380 {lab=OUT}
+N 1090 -380 1120 -380 {lab=OUT}
 C {devices/title.sym} 160 -30 0 0 {name=l5 author="Yutaka KOTANI"}
 C {libs/gf180mcu_stdcells/dffrnq_1.sym} 510 -500 0 0 {name=x11 VGND=VSS VNB=VDD VPB=VSS VPWR=VDD prefix=gf180mcu_fd_sc_mcu7t5v0__ }
 C {libs/gf180mcu_stdcells/dffrnq_1.sym} 510 -320 0 0 {name=x15 VGND=VSS VNB=VDD VPB=VSS VPWR=VDD prefix=gf180mcu_fd_sc_mcu7t5v0__ }
@@ -74,25 +74,25 @@ C {lab_pin.sym} 660 -520 0 1 {name=p17 sig_type=std_logic lab=Q}
 C {lab_pin.sym} 120 -440 0 0 {name=p18 sig_type=std_logic lab=CS_N}
 C {lab_pin.sym} 120 -600 0 0 {name=p20 sig_type=std_logic lab=CLK}
 C {lab_pin.sym} 120 -640 0 0 {name=p21 sig_type=std_logic lab=RESET_N}
-C {ipin.sym} 960 -580 0 0 {name=p1 lab=RESET_N}
-C {ipin.sym} 960 -540 0 0 {name=p2 lab=CLK}
-C {ipin.sym} 960 -500 0 0 {name=p4 lab=D}
-C {ipin.sym} 960 -460 0 0 {name=p5 lab=CS_N}
-C {lab_pin.sym} 980 -580 0 1 {name=p6 sig_type=std_logic lab=RESET_N}
-C {lab_pin.sym} 980 -540 0 1 {name=p7 sig_type=std_logic lab=CLK}
-C {lab_pin.sym} 980 -500 0 1 {name=p8 sig_type=std_logic lab=D}
-C {lab_pin.sym} 980 -460 0 1 {name=p9 sig_type=std_logic lab=CS_N}
-C {lab_pin.sym} 980 -660 0 1 {name=p11 sig_type=std_logic lab=VDD}
-C {lab_pin.sym} 980 -620 0 1 {name=p13 sig_type=std_logic lab=VSS}
-C {ipin.sym} 960 -620 0 0 {name=p10 lab=VSS}
-C {ipin.sym} 960 -660 0 0 {name=p12 lab=VDD}
-C {lab_pin.sym} 950 -420 0 0 {name=p16 sig_type=std_logic lab=Q}
-C {opin.sym} 980 -420 0 0 {name=p22 lab=Q}
+C {ipin.sym} 1100 -580 0 0 {name=p1 lab=RESET_N}
+C {ipin.sym} 1100 -540 0 0 {name=p2 lab=CLK}
+C {ipin.sym} 1100 -500 0 0 {name=p4 lab=D}
+C {ipin.sym} 1100 -460 0 0 {name=p5 lab=CS_N}
+C {lab_pin.sym} 1120 -580 0 1 {name=p6 sig_type=std_logic lab=RESET_N}
+C {lab_pin.sym} 1120 -540 0 1 {name=p7 sig_type=std_logic lab=CLK}
+C {lab_pin.sym} 1120 -500 0 1 {name=p8 sig_type=std_logic lab=D}
+C {lab_pin.sym} 1120 -460 0 1 {name=p9 sig_type=std_logic lab=CS_N}
+C {lab_pin.sym} 1120 -660 0 1 {name=p11 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 1120 -620 0 1 {name=p13 sig_type=std_logic lab=VSS}
+C {ipin.sym} 1100 -620 0 0 {name=p10 lab=VSS}
+C {ipin.sym} 1100 -660 0 0 {name=p12 lab=VDD}
+C {lab_pin.sym} 1090 -420 0 0 {name=p16 sig_type=std_logic lab=Q}
+C {opin.sym} 1120 -420 0 0 {name=p22 lab=Q}
 C {libs/gf180mcu_stdcells/mux2_2.sym} 280 -500 0 0 {name=x1 VGND=VSS VNB=VDD VPB=VSS VPWR=VDD prefix=gf180mcu_fd_sc_mcu7t5v0__ }
 C {libs/gf180mcu_stdcells/mux2_2.sym} 280 -320 0 0 {name=x2 VGND=VSS VNB=VDD VPB=VSS VPWR=VDD prefix=gf180mcu_fd_sc_mcu7t5v0__ }
 C {lab_pin.sym} 660 -340 0 1 {name=p19 sig_type=std_logic lab=OUT}
-C {lab_pin.sym} 950 -380 0 0 {name=p14 sig_type=std_logic lab=OUT}
-C {opin.sym} 980 -380 0 0 {name=p15 lab=OUT}
+C {lab_pin.sym} 1090 -380 0 0 {name=p14 sig_type=std_logic lab=OUT}
+C {opin.sym} 1120 -380 0 0 {name=p15 lab=OUT}
 C {devices/code_shown.sym} 30 -210 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
 value="
