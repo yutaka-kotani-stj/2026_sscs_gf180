@@ -1,6 +1,10 @@
 # C4 Super Long wave - General purpose PLL - Test plan
 ## Functional test
 
+### Mosbius configulation by Analog discovery
+
+
+
 ### SPI configurable VCO
 Testing VCO function.
 Device will be configured by SPI MOSBIUS CONFIG data.
