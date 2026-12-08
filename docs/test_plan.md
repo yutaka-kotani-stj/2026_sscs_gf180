@@ -2,7 +2,18 @@
 ## Functional test
 
 ### Mosbius configulation by Analog discovery
-
+#### Analog discovery configuration
+Protocol - SPI - Master
+Setting
+ Select:DIO0
+ Active:Low
+ Frequency:100khz
+ DQ0:DIO2
+ First bit:MSBit
+ First word:LSWord
+ Clock:DIO1
+ Polarity:0
+ Phase:0
 
 
 ### SPI configurable VCO
