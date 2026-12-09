@@ -1,7 +1,18 @@
 # C4 Super Long wave - General purpose PLL - Test plan
+## Workflow
+Mosbius configulation by Analog discovery
+
+flowchart LR
+    START(( )) -->|"Schematic<br>tb_mb_pll.sch"| XSCHEM["xschem"]
+    XSCHEM -->|"Spice netlist<br>tb_mb_pll.spice"| EXTRACT["extract_mosbius_config.py"]
+    EXTRACT -->|"JSON text<br>tb_mb_pll.json"| GEN["generate_bitstream.py"]
+    GEN -->|"Bitstream file<br>tb_mb_pll.bin"| AD["Analog discovery 2/3<br>(SPI Master)"]
+    AD -->|"Configure via SPI signal"| CHIP["Fabricated IC Chip"]
+
+    style START fill:none,stroke:none
+
 ## Functional test
 
-### Mosbius configulation by Analog discovery
 #### Analog discovery configuration
 Protocol - SPI - Master
 Setting
