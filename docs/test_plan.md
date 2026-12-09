@@ -1,42 +1,57 @@
 # C4 Super Long wave - General purpose PLL - Test plan
-## Workflow
-Mosbius configulation by Analog discovery
 
-```mermaid
-flowchart LR
-    START(( )) -->|"Schematic<br>tb_mb_pll.sch"| XSCHEM["xschem"]
-    XSCHEM -->|"Spice netlist<br>tb_mb_pll.spice"| EXTRACT["extract_mosbius_config.py"]
-    EXTRACT -->|"JSON text<br>tb_mb_pll.json"| GEN["generate_bitstream.py"]
-    GEN -->|"Bitstream file<br>tb_mb_pll.bin"| AD["Analog discovery 2/3<br>(SPI Master)"]
-    AD -->|"Configure via SPI signal"| CHIP["Fabricated IC Chip"]
 
-    style START fill:none,stroke:none
+# Mosbius FM Radio Chip – Design & Configuration Flow
+
+This repository contains design files and configuration scripts for the **Mosbius-based FM Radio IC Chip** by **Team C4: Super long wave** for the **IEEE SSCS Chipathon 2026** (`GF180mcuD` PDK).
+
+---
+
+## Summary of Specifications & Architecture
+
+* **Process / PDK:** GlobalFoundries `GF180mcuD` (3.3 V), Die Area: 1620 μm × 1110 μm.
+* **Demodulation:** Phase-Locked Loop (PLL) for 10.7 MHz FM intermediate frequency (±75 kHz deviation).
+* **Inputs / Outputs:** 13 external pins including 3.3 V power, SPI configuration bus (`RESET_N`, `CLK`, `CS_N`, `DIN`, `DOUT`), and PLL signals (`PLL_IN`, `PLL_OUT`, `PLL_FB_IN`, `PLL_VCO_IN`, `PLL_TEST_IN/OUT`).
+* **Configuration Flow:** `xschem` schematic entry (`tb_mb_pll.sch`) → SPICE netlist extraction (`extract_mosbius_config.py` to `tb_mb_pll.json`) → Binary bitstream compilation (`generate_bitstream.py` to `tb_mb_pll.bin`) → SPI programming via Analog Discovery 2/3.
+
+---
+
+## Quick Command Example
+
+Run the following commands from the repository root (or within the `IIC-OSIC-TOOLS` container) to process the design and generate the bitstream:
+
+```bash
+# 1. Export SPICE netlist from xschem
+xschem -n -q designs/libs/tb_mb_pll/tb_mb_pll.sch -o .
+
+# 2. Extract configuration JSON from SPICE
+python3 mosbius/script/extract_mosbius_config.py tb_mb_pll.spice
+
+# 3. Generate 14x25 MSB-first binary bitstream (tb_mb_pll.bin)
+python3 mosbius/script/generate_bitstream.py tb_mb_pll.json -r 14 -c 25
 ```
-## Mosbius Design & Configuration Flow
 
-The circuit configuration for the fabricated FM radio IC chip is generated and programmed using the following workflow:
+### CLI Options
+* **Separate JSON:** `python3 mosbius/script/extract_mosbius_config.py tb_mb_pll.spice --separate`
+* **Text Bitstream:** `python3 mosbius/script/generate_bitstream.py tb_mb_pll.json -r 14 -c 25 --text`
+* **Disable Zero-Padding:** `python3 mosbius/script/generate_bitstream.py tb_mb_pll.json -r 14 -c 25 --text --no-padding`
 
-```mermaid
-flowchart LR
-    START(( )) -->|"Schematic<br>tb_mb_pll.sch"| XSCHEM["xschem"]
-    XSCHEM -->|"Spice netlist<br>tb_mb_pll.spice"| EXTRACT["extract_mosbius_config.py"]
-    EXTRACT -->|"JSON text<br>tb_mb_pll.json"| GEN["generate_bitstream.py"]
-    GEN -->|"Bitstream file<br>tb_mb_pll.bin"| AD["Analog discovery 2/3<br>(SPI Master)"]
-    AD -->|"Configure via SPI signal"| CHIP["Fabricated IC Chip"]
+---
 
-    style START fill:none,stroke:none
-```
+## Bitstream Structure (384 bits / 48 bytes)
 
-### Step-by-Step Procedure
+For a 14 × 25 switch matrix, the total payload consists of:
+1. **Leading Padding:** 7 bits (`0000000`) for 8-bit alignment.
+2. **Switch Matrix:** 350 bits (14 rows × 25 cols).
+3. **SCDAC Parameters:** 27 bits (3 × 9-bit `IBIAS` values for `mb_scdac0`, `mb_scdac1`, and `mb_scdac2`, rated 0–511 μA).
 
-1. **Schematic Entry (`xschem`)**
-   Draw the analog circuit connections using dedicated Mosbius building block symbols in `xschem` (`tb_mb_pll.sch`) and export the SPICE netlist (`tb_mb_pll.spice`).
-2. **Configuration Extraction (`extract_mosbius_config.py`)**
-   Parse the exported SPICE netlist to extract switch matrix connections and component parameters (such as variable current source settings) into a JSON configuration file (`tb_mb_pll.json`).
-3. **Bitstream Generation (`generate_bitstream.py`)**
-   Convert the JSON configuration file into a binary bitstream (`tb_mb_pll.bin`).
-4. **Chip Programming (`Analog Discovery 2/3`)**
-   Transmit the generated bitstream to the fabricated IC chip via SPI signals using an Analog Discovery 2 or 3 acting as the SPI Master.
+---
+
+## Repository Structure Overview
+
+* `designs/libs/core_analog/`: Analog building blocks (`bmr`, `cco`, `cdac`, `charge_pump`, `opamp`, `pfd`, `scdac`, `sw_matrix_25x14`, etc.)
+* `mosbius/script/`: Configuration and bitstream generators (`extract_mosbius_config.py`, `generate_bitstream.py`)
+* `docs/`, `proposal/`, `review/`: Project documentation and presentation materials
 
 
 
