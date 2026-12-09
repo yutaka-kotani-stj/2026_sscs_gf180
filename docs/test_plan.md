@@ -2,6 +2,7 @@
 ## Workflow
 Mosbius configulation by Analog discovery
 
+```mermaid
 flowchart LR
     START(( )) -->|"Schematic<br>tb_mb_pll.sch"| XSCHEM["xschem"]
     XSCHEM -->|"Spice netlist<br>tb_mb_pll.spice"| EXTRACT["extract_mosbius_config.py"]
@@ -10,7 +11,7 @@ flowchart LR
     AD -->|"Configure via SPI signal"| CHIP["Fabricated IC Chip"]
 
     style START fill:none,stroke:none
-
+```
 ## Functional test
 
 #### Analog discovery configuration
