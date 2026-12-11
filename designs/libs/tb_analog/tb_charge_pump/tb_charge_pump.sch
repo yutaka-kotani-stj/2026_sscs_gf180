@@ -13,8 +13,8 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=1.6543612e-24
-x2=2e-07
+x1=-1.6018119e-07
+x2=3.9818812e-08
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -63,8 +63,8 @@ C {lab_wire.sym} 640 -960 0 0 {name=p9 sig_type=std_logic lab=up}
 C {gnd.sym} 280 -820 0 0 {name=l5 lab=GND}
 C {lab_wire.sym} 280 -960 0 0 {name=p10 sig_type=std_logic lab=down}
 C {lab_wire.sym} 520 -340 0 1 {name=p11 sig_type=std_logic lab=out}
-C {res.sym} 420 -190 0 0 {name=R1
-value=8.10k
+C {res.sym} 420 -190 0 0 {name=R2
+value=13k
 footprint=1206
 device=resistor
 m=1
@@ -103,15 +103,15 @@ write cp_tb.raw
 .endc
 "
 spice_ignore=true}
-C {capa.sym} 420 -270 0 0 {name=C1
+C {capa.sym} 420 -270 0 0 {name=C2
 m=1
-value=589p
+value=3300p
 footprint=1206
 device="ceramic capacitor"
 }
-C {capa.sym} 500 -270 0 0 {name=C2
+C {capa.sym} 500 -270 0 0 {name=C1
 m=1
-value=73.6p
+value=220p
 footprint=1206
 device="ceramic capacitor"
 }
