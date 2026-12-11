@@ -7,6 +7,8 @@ see [proposal](proposal/README.md).
 
 see proposal slide [proposal_slide](proposal/proposal_super_long_wave.pdf).
 
+## Test plan
+see [docs](docs/test_plan.md)
 
 ## What's Included
 
