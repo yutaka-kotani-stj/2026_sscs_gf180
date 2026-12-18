@@ -1,0 +1,40 @@
+* NMOS VGS sweep
+* Please Modify include and lib path according to your enviroment.
+.include "/foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice"
+.lib "/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice" typical
+
+* MOS parameter
+.param mos_l=0.28u
+.param mos_w=1u
+.param mos_nf=ceil(1)
+.param mos_m=ceil(1)
+.param mos_ad={ceil((mos_nf+1)/2)*mos_w/mos_nf*0.18u}
+.param mos_as={ceil((mos_nf+2)/2)*mos_w/mos_nf*0.18u}
+.param mos_pd={2*ceil((mos_nf+1)/2)*(mos_w/mos_nf+0.18u)}
+.param mos_ps={2*ceil((mos_nf+2)/2)*(mos_w/mos_nf+0.18u)}
+.param mos_nrd={0.18u/mos_w}
+.param mos_nrs={0.18u/mos_w}
+.param mos_sa=0
+.param mos_sb=0 
+.param mos_sd=0   
+XM1 D G S B nfet_03v3 L=mos_l W=mos_w  nf=mos_nf ad=mos_ad as=mos_as pd=mos_pd ps=mos_ps nrd=mos_nrd nrs=mos_nrs sa=mos_sa sb=mos_sb sd=mos_sd m=mos_m
+vg g 0 dc 1 ac 1
+vd d 0 3.3
+vs s 0 0
+vb b 0 0
+.op
+.option post nomod
+.end
+.control
+* DC alanysis to obtain id vs Vgs
+dc vg 0 3.3 0.001
+display
+set wr_vecnames               ; for wrdata: write the vector names
+wrdata nmos_output_dc.txt i(vd)
+
+* AC analysis from 1Hz to 1GHz to obtain Cgg
+ac dec 10 1 1G
+let cgg = imag(i(vg)) / (2 * pi * frequency)
+set wr_vecnames               ; for wrdata: write the vector names
+wrdata nmos_output_ac.txt cgg
+.endc
