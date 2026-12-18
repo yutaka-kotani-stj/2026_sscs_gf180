@@ -195,28 +195,6 @@ Within each library directory:
 - **Exception**: Testbench directories (starting with `tb_`) are exempt from the file naming prefix requirement
 
 
-## Example Design: 5-Transistor Single Stage OTA
-
-This project includes a reference design to demonstrate the library structure and design flow:
-
-### Libraries
-- **Design**: 5-Transistor Single Stage Operational Transconductance Amplifier (OTA)
-- **Library Location**: `core_analog`
-- **Testbench Location**: `tb_analog`
-
-
-### Usage
-1. **Design Files**: Navigate to `/designs/libs/core_analog/` to find the schematics and symbols of the OTA cell and parameterized unit transistor cells.
-2. **Testbench**: Use the verification setups in `/designs/libs/tb_analog/` to simulate and characterize the design.
-3. **Validation**: Run the library check to ensure proper file organization:
-   ```bash
-   cd designs/CI
-   ./library_check.sh
-   ```
-
-This example demonstrates the proper use of the library naming conventions (`core_*` for design libraries, `tb_*` for testbenches) and serves as a starting point for developing your own analog circuits.
-
-
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
