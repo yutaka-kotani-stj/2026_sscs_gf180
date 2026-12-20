@@ -9,13 +9,19 @@ x8 VDD CM_IB_IN CM_IB_OUT current_mirror
 x10 VDD VSS OPAMP_IB OPAMP_OUT OPAMP_VIN_P OPAMP_VIN_N opamp
 x21 VDD VSS RESET_N CLK CS_N DOUT0 DOUT PFD_CLK_IN PFD_CLK_FB PFD_UP PFD_DOWN CP_IBIAS CP_UP CP_DOWN CP_OUT OTA_VIN_P OTA_VIN_N
 + OTA_IBKVCO OTA_IBCEN OTA_OUT CCO_IBOSC CCO_OSCOUT CM_IB_IN CM_IB_OUT OPAMP_VIN_P OPAMP_VIN_N OPAMP_OUT OPAMP_IB SCDAC_IOUT0 SCDAC_IOUT1
-+ SCDAC_IOUT2 SCDAC_IOUT3 ROW0_PLL_IN ROW1_PLL_OUT ROW2_PLL_FB_IN ROW3_VCO_IN ROW4_TEST_OUT ROW5_TEST_IN net1 net2 net3 net4 net5 net6 net7
-+ net8 sw_matrix_25x14
++ SCDAC_IOUT2 SCDAC_IOUT3 ROW0_PLL_IN1 ROW1_PLL_OUT1 ROW2_PLL_FB_IN1 ROW3_VCO_IN1 ROW4_TEST_OUT1 ROW5_TEST_IN1 net1 net2 net3 net4 net5 net6
++ net7 net8 sw_matrix_25x14
 x1 PFD_UP PFD_CLK_IN PFD_CLK_FB PFD_DOWN VSS VDD pfd
 x11 VDD VSS RESET_N CLK DIN CS_N DOUT3 SCDAC_IOUT3 scdac
 x12 VDD VSS RESET_N CLK DOUT3 CS_N DOUT2 SCDAC_IOUT2 scdac
 x13 VDD VSS RESET_N CLK DOUT2 CS_N DOUT1 SCDAC_IOUT1 scdac
 x14 VDD VSS RESET_N CLK DOUT1 CS_N DOUT0 SCDAC_IOUT0 scdac
+X2 VDD ROW0_PLL_IN1 ROW0_PLL_IN VSS io_secondary_5p0
+X3 VDD ROW1_PLL_OUT1 ROW1_PLL_OUT VSS io_secondary_5p0
+X4 VDD ROW2_PLL_FB_IN1 ROW2_PLL_FB_IN VSS io_secondary_5p0
+X9 VDD ROW3_VCO_IN1 ROW3_VCO_IN VSS io_secondary_5p0
+X15 VDD ROW4_TEST_OUT1 ROW4_TEST_OUT VSS io_secondary_5p0
+X16 VDD ROW5_TEST_IN1 ROW5_TEST_IN VSS io_secondary_5p0
 **** begin user architecture code
 
 .include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
@@ -48,7 +54,7 @@ M8 VDD UP net2 VDD pfet_03v3 L=0.28u W=2u nf=1
 *.PININFO VDD:I VSS:I IBOSC:I OSCOUT:O
 M1 out1_n out1_p net4 VSS nfet_03v3 L=0.28u W=20u nf=1
 M2 out1_p out1_n net5 VSS nfet_03v3 L=0.28u W=20u nf=1
-XC1 net5 net4 cap_mim_2f0fF c_width=34.32e-6 c_length=34.32e-6
+C1 net5 net4 cap_mim_2f0fF c_width=34.32e-6 c_length=34.32e-6
 M5 net1 net3 VSS VSS nfet_03v3 L=0.28u W=10u nf=1
 M6 net2 net3 VSS VSS nfet_03v3 L=0.28u W=10u nf=1
 M4 out1_p net6 VDD VDD pfet_03v3 L=0.28u W=20u nf=1
@@ -109,7 +115,7 @@ M7 IB_OUT IB_IN VDD VDD pfet_03v3 L=4u W=48u nf=1
 ** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/opamp/opamp.sch
 .subckt opamp VDD VSS IB VOUT VIN_P VIN_N
 *.PININFO VDD:I VSS:I IB:I VOUT:O VIN_P:I VIN_N:I
-XC1 VOUT net6 cap_mim_2f0fF c_width=34.32e-6 c_length=34.32e-6
+C1 VOUT net6 cap_mim_2f0fF c_width=34.32e-6 c_length=34.32e-6
 M1 net1 VIN_N net3 VDD pfet_03v3 L=0.28u W=3.2u nf=1
 M2 net2 VIN_P net3 VDD pfet_03v3 L=0.28u W=3.2u nf=1
 M3 net1 net1 VSS VSS nfet_03v3 L=0.28u W=1.6u nf=1
@@ -191,6 +197,19 @@ x7 VDD VSS RESET_N CLK Q5 CS_N Q4 BIT4 sreg
 x8 VDD VSS RESET_N CLK Q4 CS_N Q3 BIT3 sreg
 x9 VDD VSS RESET_N CLK Q3 CS_N Q2 BIT2 sreg
 x10 VDD VSS RESET_N CLK Q2 CS_N Q1 BIT1 sreg
+.ends
+
+
+* expanding   symbol:  libs/core_analog/io_secondary/io_secondary_5p0.sym # of pins=4
+** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/io_secondary/io_secondary_5p0.sym
+** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/io_secondary/io_secondary_5p0.sch
+.subckt io_secondary_5p0 VDD to_gate ASIG5V VSS
+
+
+*.PININFO VSS:B VDD:B to_gate:B ASIG5V:B
+D1 to_gate VDD diode_pd2nw_06v0 area='10u * 10u ' pj='2*10u + 2*10u ' m=4
+R1 to_gate ASIG5V VDD ppolyf_u r_width=40e-6 r_length=10e-6
+D2 VSS to_gate diode_nd2ps_06v0 area='10u * 10u ' pj='2*10u + 2*10u ' m=4
 .ends
 
 
@@ -305,7 +324,7 @@ M12 net2 net2 VDD VDD pfet_03v3 L=3u W=15u nf=1
 M1 net1 net3 VSS VSS nfet_03v3 L=3u W=10u nf=1
 M2 net3 net3 VSS VSS nfet_03v3 L=3u W=5u nf=1
 M4 64uA_OUT net2 VDD VDD pfet_03v3 L=3u W=15u nf=1
-XR2 VSS net4 VDD ppolyf_u_1k r_width=1e-6 r_length=2.61e-6
+R2 VSS net4 VDD ppolyf_u_1k r_width=1e-6 r_length=2.61e-6
 .ends
 
 

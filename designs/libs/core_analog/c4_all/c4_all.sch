@@ -88,12 +88,12 @@ N 1130 -980 1150 -980 {lab=OPAMP_IB}
 N 1110 -1120 1110 -1100 {lab=VDD}
 N 2170 -1360 2170 -1340 {lab=VDD}
 N 1810 -250 1830 -250 {lab=ROW2_PLL_FB_IN}
-N 1380 -180 1400 -180 {lab=ROW0_PLL_IN}
-N 1380 -200 1400 -200 {lab=ROW1_PLL_OUT}
-N 1380 -240 1400 -240 {lab=ROW3_VCO_IN}
-N 1380 -260 1400 -260 {lab=ROW4_TEST_OUT}
-N 1380 -280 1400 -280 {lab=ROW5_TEST_IN}
-N 1380 -220 1400 -220 {lab=ROW2_PLL_FB_IN}
+N 1380 -180 1400 -180 {lab=ROW0_PLL_IN1}
+N 1380 -200 1400 -200 {lab=ROW1_PLL_OUT1}
+N 1380 -240 1400 -240 {lab=ROW3_VCO_IN1}
+N 1380 -260 1400 -260 {lab=ROW4_TEST_OUT1}
+N 1380 -280 1400 -280 {lab=ROW5_TEST_IN1}
+N 1380 -220 1400 -220 {lab=ROW2_PLL_FB_IN1}
 N 1300 -540 1300 -520 {lab=PFD_CLK_IN}
 N 1280 -540 1280 -520 {lab=PFD_CLK_FB}
 N 1260 -540 1260 -520 {lab=PFD_UP}
@@ -118,7 +118,7 @@ N 900 -540 900 -520 {lab=OPAMP_IB}
 N 880 -540 880 -520 {lab=SCDAC_IOUT0}
 N 860 -540 860 -520 {lab=SCDAC_IOUT1}
 N 840 -540 840 -520 {lab=SCDAC_IOUT2}
-N 820 -540 820 -520 {lab=#net1}
+N 820 -540 820 -520 {lab=SCDAC_IOUT3}
 N 740 -400 760 -400 {lab=RESET_N}
 N 740 -380 760 -380 {lab=CLK}
 N 740 -360 760 -360 {lab=CS_N}
@@ -164,6 +164,30 @@ N 2140 -790 2160 -790 {lab=CS_N}
 N 2140 -770 2160 -770 {lab=DOUT1}
 N 2440 -830 2460 -830 {lab=SCDAC_IOUT0}
 N 2440 -770 2460 -770 {lab=DOUT0}
+N 3160 -1300 3180 -1300 {lab=ROW0_PLL_IN}
+N 3040 -1220 3040 -1200 {lab=VSS}
+N 3040 -1400 3040 -1380 {lab=VDD}
+N 2940 -1300 2960 -1300 {lab=ROW0_PLL_IN1}
+N 3160 -1040 3180 -1040 {lab=ROW1_PLL_OUT}
+N 3040 -960 3040 -940 {lab=VSS}
+N 3040 -1140 3040 -1120 {lab=VDD}
+N 2940 -1040 2960 -1040 {lab=ROW1_PLL_OUT1}
+N 3160 -780 3180 -780 {lab=ROW2_PLL_FB_IN}
+N 3040 -700 3040 -680 {lab=VSS}
+N 3040 -880 3040 -860 {lab=VDD}
+N 2940 -780 2960 -780 {lab=ROW2_PLL_FB_IN1}
+N 3740 -1300 3760 -1300 {lab=ROW3_VCO_IN}
+N 3620 -1220 3620 -1200 {lab=VSS}
+N 3620 -1400 3620 -1380 {lab=VDD}
+N 3520 -1300 3540 -1300 {lab=ROW3_VCO_IN1}
+N 3740 -1040 3760 -1040 {lab=ROW4_TEST_OUT}
+N 3620 -960 3620 -940 {lab=VSS}
+N 3620 -1140 3620 -1120 {lab=VDD}
+N 3520 -1040 3540 -1040 {lab=ROW4_TEST_OUT1}
+N 3740 -780 3760 -780 {lab=ROW5_TEST_IN}
+N 3620 -700 3620 -680 {lab=VSS}
+N 3620 -880 3620 -860 {lab=VDD}
+N 3520 -780 3540 -780 {lab=ROW5_TEST_IN1}
 C {devices/title.sym} 160 -30 0 0 {name=l5 author="Yutaka KOTANI"}
 C {devices/code_shown.sym} 30 -1630 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
@@ -228,12 +252,12 @@ C {lab_pin.sym} 1650 -1180 0 1 {name=p12 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 2170 -1200 0 1 {name=p13 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 1830 -250 0 1 {name=p40 sig_type=std_logic lab=ROW2_PLL_FB_IN}
 C {iopin.sym} 1810 -250 0 1 {name=p41 lab=ROW2_PLL_FB_IN}
-C {lab_pin.sym} 1400 -180 2 0 {name=p42 sig_type=std_logic lab=ROW0_PLL_IN}
-C {lab_pin.sym} 1400 -200 2 0 {name=p43 sig_type=std_logic lab=ROW1_PLL_OUT}
-C {lab_pin.sym} 1400 -240 2 0 {name=p44 sig_type=std_logic lab=ROW3_VCO_IN}
-C {lab_pin.sym} 1400 -260 2 0 {name=p45 sig_type=std_logic lab=ROW4_TEST_OUT}
-C {lab_pin.sym} 1400 -280 2 0 {name=p46 sig_type=std_logic lab=ROW5_TEST_IN}
-C {lab_pin.sym} 1400 -220 2 0 {name=p47 sig_type=std_logic lab=ROW2_PLL_FB_IN}
+C {lab_pin.sym} 1400 -180 2 0 {name=p42 sig_type=std_logic lab=ROW0_PLL_IN1}
+C {lab_pin.sym} 1400 -200 2 0 {name=p43 sig_type=std_logic lab=ROW1_PLL_OUT1}
+C {lab_pin.sym} 1400 -240 2 0 {name=p44 sig_type=std_logic lab=ROW3_VCO_IN1}
+C {lab_pin.sym} 1400 -260 2 0 {name=p45 sig_type=std_logic lab=ROW4_TEST_OUT1}
+C {lab_pin.sym} 1400 -280 2 0 {name=p46 sig_type=std_logic lab=ROW5_TEST_IN1}
+C {lab_pin.sym} 1400 -220 2 0 {name=p47 sig_type=std_logic lab=ROW2_PLL_FB_IN1}
 C {devices/lab_pin.sym} 1300 -540 1 0 {name=l25 sig_type=std_logic lab=PFD_CLK_IN}
 C {devices/lab_pin.sym} 1280 -540 1 0 {name=l26 sig_type=std_logic lab=PFD_CLK_FB}
 C {devices/lab_pin.sym} 1260 -540 1 0 {name=l27 sig_type=std_logic lab=PFD_UP}
@@ -310,3 +334,45 @@ C {lab_pin.sym} 2140 -770 0 0 {name=p38 sig_type=std_logic lab=DOUT1}
 C {lab_pin.sym} 2140 -810 0 0 {name=p39 sig_type=std_logic lab=CLK}
 C {devices/lab_pin.sym} 2460 -830 0 1 {name=l19 sig_type=std_logic lab=SCDAC_IOUT0}
 C {devices/lab_pin.sym} 2460 -770 0 1 {name=l24 sig_type=std_logic lab=DOUT0}
+C {libs/core_analog/io_secondary/io_secondary_5p0.sym} 2960 -1220 0 0 {name=X2
+spiceprefix=X
+}
+C {lab_pin.sym} 3040 -1400 0 1 {name=p29 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 3040 -1200 0 1 {name=p30 sig_type=std_logic lab=VSS}
+C {lab_pin.sym} 3180 -1300 0 1 {name=p53 sig_type=std_logic lab=ROW0_PLL_IN}
+C {lab_pin.sym} 2940 -1300 0 0 {name=p60 sig_type=std_logic lab=ROW0_PLL_IN1}
+C {libs/core_analog/io_secondary/io_secondary_5p0.sym} 2960 -960 0 0 {name=X3
+spiceprefix=X
+}
+C {lab_pin.sym} 3040 -1140 0 1 {name=p66 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 3040 -940 0 1 {name=p67 sig_type=std_logic lab=VSS}
+C {lab_pin.sym} 3180 -1040 0 1 {name=p69 sig_type=std_logic lab=ROW1_PLL_OUT}
+C {lab_pin.sym} 2940 -1040 0 0 {name=p75 sig_type=std_logic lab=ROW1_PLL_OUT1}
+C {libs/core_analog/io_secondary/io_secondary_5p0.sym} 2960 -700 0 0 {name=X4
+spiceprefix=X
+}
+C {lab_pin.sym} 3040 -680 0 1 {name=p68 sig_type=std_logic lab=VSS}
+C {lab_pin.sym} 3180 -780 0 1 {name=p105 sig_type=std_logic lab=ROW2_PLL_FB_IN}
+C {lab_pin.sym} 2940 -780 0 0 {name=p110 sig_type=std_logic lab=ROW2_PLL_FB_IN1}
+C {lab_pin.sym} 3040 -880 0 1 {name=p111 sig_type=std_logic lab=VDD}
+C {libs/core_analog/io_secondary/io_secondary_5p0.sym} 3540 -1220 0 0 {name=X9
+spiceprefix=X
+}
+C {lab_pin.sym} 3620 -1200 0 1 {name=p55 sig_type=std_logic lab=VSS}
+C {lab_pin.sym} 3760 -1300 0 1 {name=p56 sig_type=std_logic lab=ROW3_VCO_IN}
+C {lab_pin.sym} 3520 -1300 0 0 {name=p61 sig_type=std_logic lab=ROW3_VCO_IN1}
+C {lab_pin.sym} 3620 -1400 0 1 {name=p65 sig_type=std_logic lab=VDD}
+C {libs/core_analog/io_secondary/io_secondary_5p0.sym} 3540 -960 0 0 {name=X15
+spiceprefix=X
+}
+C {lab_pin.sym} 3620 -940 0 1 {name=p59 sig_type=std_logic lab=VSS}
+C {lab_pin.sym} 3760 -1040 0 1 {name=p74 sig_type=std_logic lab=ROW4_TEST_OUT}
+C {lab_pin.sym} 3520 -1040 0 0 {name=p104 sig_type=std_logic lab=ROW4_TEST_OUT1}
+C {lab_pin.sym} 3620 -1140 0 1 {name=p107 sig_type=std_logic lab=VDD}
+C {libs/core_analog/io_secondary/io_secondary_5p0.sym} 3540 -700 0 0 {name=X16
+spiceprefix=X
+}
+C {lab_pin.sym} 3620 -680 0 1 {name=p57 sig_type=std_logic lab=VSS}
+C {lab_pin.sym} 3760 -780 0 1 {name=p62 sig_type=std_logic lab=ROW5_TEST_IN}
+C {lab_pin.sym} 3520 -780 0 0 {name=p64 sig_type=std_logic lab=ROW5_TEST_IN1}
+C {lab_pin.sym} 3620 -880 0 1 {name=p103 sig_type=std_logic lab=VDD}
