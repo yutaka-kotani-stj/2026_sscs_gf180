@@ -37,23 +37,23 @@ pins:
   - name: DIN
     io_type: input_cmos
   - name: DOUT
-    io_type: input_cmos
+    io_type: output_cmos
   - name: ROW0_PLL_IN 
     io_type: analog
-    secondary_esd: false
+    secondary_esd: true
   - name: ROW1_PLL_OUT
     io_type: analog
-    secondary_esd: false
+    secondary_esd: true
   - name: ROW2_PLL_FB_IN
     io_type: analog
-    secondary_esd: false
+    secondary_esd: true
   - name: ROW3_VCO_IN
     io_type: analog
-    secondary_esd: false
+    secondary_esd: true
   - name: ROW4_TEST_OUT
     io_type: analog
-    secondary_esd: false
+    secondary_esd: true
   - name: ROW5_TEST_IN
     io_type: analog
-    secondary_esd: false
+    secondary_esd: true
 
