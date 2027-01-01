@@ -24,7 +24,6 @@ X15 VDD ROW4_TEST_OUT1 ROW4_TEST_OUT VSS io_secondary_5p0
 X16 VDD ROW5_TEST_IN1 ROW5_TEST_IN VSS io_secondary_5p0
 **** begin user architecture code
 
-.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
 
 
 **** end user architecture code
