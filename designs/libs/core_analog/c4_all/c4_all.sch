@@ -49,6 +49,10 @@ T {(21)} 2600 -850 0 0 0.5 0.5 {}
 T {(22)} 1980 -850 0 0 0.5 0.5 {}
 T {(23)} 1360 -850 0 0 0.5 0.5 {}
 T {(24)} 740 -850 0 0 0.5 0.5 {}
+T {Digital input pin 
+ESD diode pull up connection} 2160 -555 0 0 0.6 0.6 {}
+T {Analog input/output pin 
+ESD secondary diode connection} 2820 -1495 0 0 0.6 0.6 {}
 N 1810 -390 1830 -390 {lab=RESET_N}
 N 1810 -370 1830 -370 {lab=CLK}
 N 1810 -350 1830 -350 {lab=CS_N}
@@ -188,13 +192,37 @@ N 3740 -780 3760 -780 {lab=ROW5_TEST_IN}
 N 3620 -700 3620 -680 {lab=VSS}
 N 3620 -880 3620 -860 {lab=VDD}
 N 3520 -780 3540 -780 {lab=ROW5_TEST_IN1}
+N 2160 -440 2160 -420 {lab=VDD}
+N 2160 -360 2160 -340 {lab=RESET_N_PU}
+N 2160 -340 2180 -340 {lab=RESET_N_PU}
+N 2160 -300 2160 -280 {lab=VSS}
+N 2160 -220 2160 -200 {lab=RESET_N_PD}
+N 2160 -200 2180 -200 {lab=RESET_N_PD}
+N 2360 -440 2360 -420 {lab=VDD}
+N 2360 -360 2360 -340 {lab=CLK_PU}
+N 2360 -340 2380 -340 {lab=CLK_PU}
+N 2360 -300 2360 -280 {lab=VSS}
+N 2360 -220 2360 -200 {lab=CLK_PD}
+N 2360 -200 2380 -200 {lab=CLK_PD}
+N 2560 -440 2560 -420 {lab=VDD}
+N 2560 -360 2560 -340 {lab=CS_N_PU}
+N 2560 -340 2580 -340 {lab=CS_N_PU}
+N 2560 -300 2560 -280 {lab=VSS}
+N 2560 -220 2560 -200 {lab=CS_N_PD}
+N 2560 -200 2580 -200 {lab=CS_N_PD}
+N 2760 -440 2760 -420 {lab=VDD}
+N 2760 -360 2760 -340 {lab=DIN_PU}
+N 2760 -340 2780 -340 {lab=DIN_PU}
+N 2760 -300 2760 -280 {lab=VSS}
+N 2760 -220 2760 -200 {lab=DIN_PD}
+N 2760 -200 2780 -200 {lab=DIN_PD}
+N 2940 -440 2940 -420 {lab=VDD}
+N 2940 -360 2940 -340 {lab=DOUT_PU}
+N 2940 -340 2960 -340 {lab=DOUT_PU}
+N 2940 -300 2940 -280 {lab=VSS}
+N 2940 -220 2940 -200 {lab=DOUT_PD}
+N 2940 -200 2960 -200 {lab=DOUT_PD}
 C {devices/title.sym} 160 -30 0 0 {name=l5 author="Yutaka KOTANI"}
-C {devices/code_shown.sym} 30 -1630 0 0 {name=MODELS only_toplevel=true
-format="tcleval( @value )"
-value="
-.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
-
-"}
 C {lab_pin.sym} 1830 -390 0 1 {name=p80 sig_type=std_logic lab=RESET_N}
 C {lab_pin.sym} 1830 -350 0 1 {name=p81 sig_type=std_logic lab=CS_N}
 C {lab_pin.sym} 1830 -330 0 1 {name=p82 sig_type=std_logic lab=DIN}
@@ -376,3 +404,89 @@ C {lab_pin.sym} 3620 -680 0 1 {name=p57 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 3760 -780 0 1 {name=p62 sig_type=std_logic lab=ROW5_TEST_IN}
 C {lab_pin.sym} 3520 -780 0 0 {name=p64 sig_type=std_logic lab=ROW5_TEST_IN1}
 C {lab_pin.sym} 3620 -880 0 1 {name=p103 sig_type=std_logic lab=VDD}
+C {opin.sym} 2180 -340 0 0 {name=p72 lab=RESET_N_PU}
+C {opin.sym} 2380 -340 0 0 {name=p73 lab=CLK_PU}
+C {opin.sym} 2580 -340 0 0 {name=p76 lab=CS_N_PU}
+C {opin.sym} 2780 -340 0 0 {name=p77 lab=DIN_PU}
+C {opin.sym} 2180 -200 0 0 {name=p102 lab=RESET_N_PD}
+C {opin.sym} 2380 -200 0 0 {name=p106 lab=CLK_PD}
+C {opin.sym} 2580 -200 0 0 {name=p108 lab=CS_N_PD}
+C {opin.sym} 2780 -200 0 0 {name=p109 lab=DIN_PD}
+C {symbols/rm2.sym} 2160 -390 0 0 {name=R1
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 2160 -440 0 1 {name=p58 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 2160 -300 0 1 {name=p63 sig_type=std_logic lab=VSS}
+C {symbols/rm2.sym} 2160 -250 0 0 {name=R2
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {symbols/rm2.sym} 2360 -390 0 0 {name=R3
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 2360 -440 0 1 {name=p70 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 2360 -300 0 1 {name=p71 sig_type=std_logic lab=VSS}
+C {symbols/rm2.sym} 2360 -250 0 0 {name=R4
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {symbols/rm2.sym} 2560 -390 0 0 {name=R5
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 2560 -440 0 1 {name=p78 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 2560 -300 0 1 {name=p79 sig_type=std_logic lab=VSS}
+C {symbols/rm2.sym} 2560 -250 0 0 {name=R6
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {symbols/rm2.sym} 2760 -390 0 0 {name=R7
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {symbols/rm2.sym} 2760 -250 0 0 {name=R8
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 2760 -440 0 1 {name=p112 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 2760 -300 0 1 {name=p113 sig_type=std_logic lab=VSS}
+C {opin.sym} 2960 -340 0 0 {name=p114 lab=DOUT_PU}
+C {opin.sym} 2960 -200 0 0 {name=p115 lab=DOUT_PD}
+C {symbols/rm2.sym} 2940 -390 0 0 {name=R9
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {symbols/rm2.sym} 2940 -250 0 0 {name=R10
+W=0.38u
+L=0.38u
+model=rm2
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 2940 -440 0 1 {name=p116 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 2940 -300 0 1 {name=p117 sig_type=std_logic lab=VSS}
+C {devices/code_shown.sym} 110 -1680 0 0 {name=MODELS only_toplevel=true
+format="tcleval( @value )"
+value="
+.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+"}

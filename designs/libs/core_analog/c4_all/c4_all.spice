@@ -1,7 +1,8 @@
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/c4_all/c4_all.sch
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/c4_all/c4_all.sch
 .subckt c4_all VDD VSS RESET_N CLK CS_N DIN ROW0_PLL_IN ROW1_PLL_OUT ROW3_VCO_IN ROW4_TEST_OUT ROW5_TEST_IN DOUT ROW2_PLL_FB_IN
++ RESET_N_PU CLK_PU CS_N_PU DIN_PU RESET_N_PD CLK_PD CS_N_PD DIN_PD DOUT_PU DOUT_PD
 *.PININFO VDD:I VSS:I RESET_N:I CLK:I CS_N:I DIN:I ROW0_PLL_IN:B ROW1_PLL_OUT:B ROW3_VCO_IN:B ROW4_TEST_OUT:B ROW5_TEST_IN:B
-*+ DOUT:O ROW2_PLL_FB_IN:B
+*+ DOUT:O ROW2_PLL_FB_IN:B RESET_N_PU:O CLK_PU:O CS_N_PU:O DIN_PU:O RESET_N_PD:O CLK_PD:O CS_N_PD:O DIN_PD:O DOUT_PU:O DOUT_PD:O
 x5 VDD VSS CP_UP CP_DOWN CP_OUT CP_IBIAS charge_pump
 x6 VDD VSS CCO_IBOSC CCO_OSCOUT cco
 x7 OTA_IBKVCO OTA_VIN_N OTA_VIN_P OTA_OUT VSS VDD OTA_IBCEN ota_for_vco
@@ -22,16 +23,27 @@ X4 VDD ROW2_PLL_FB_IN1 ROW2_PLL_FB_IN VSS io_secondary_5p0
 X9 VDD ROW3_VCO_IN1 ROW3_VCO_IN VSS io_secondary_5p0
 X15 VDD ROW4_TEST_OUT1 ROW4_TEST_OUT VSS io_secondary_5p0
 X16 VDD ROW5_TEST_IN1 ROW5_TEST_IN VSS io_secondary_5p0
+R1 RESET_N_PU VDD rm2 r_width=0.38u r_length=0.38u
+R2 RESET_N_PD VSS rm2 r_width=0.38u r_length=0.38u
+R3 CLK_PU VDD rm2 r_width=0.38u r_length=0.38u
+R4 CLK_PD VSS rm2 r_width=0.38u r_length=0.38u
+R5 CS_N_PU VDD rm2 r_width=0.38u r_length=0.38u
+R6 CS_N_PD VSS rm2 r_width=0.38u r_length=0.38u
+R7 DIN_PU VDD rm2 r_width=0.38u r_length=0.38u
+R8 DIN_PD VSS rm2 r_width=0.38u r_length=0.38u
+R9 DOUT_PU VDD rm2 r_width=0.38u r_length=0.38u
+R10 DOUT_PD VSS rm2 r_width=0.38u r_length=0.38u
 **** begin user architecture code
 
+.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
 
 
 **** end user architecture code
 .ends
 
 * expanding   symbol:  libs/core_analog/charge_pump/charge_pump.sym # of pins=6
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/charge_pump/charge_pump.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/charge_pump/charge_pump.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/charge_pump/charge_pump.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/charge_pump/charge_pump.sch
 .subckt charge_pump VDD VSS UP DOWN OUT IBIAS
 *.PININFO VDD:I VSS:I OUT:O IBIAS:I UP:I DOWN:I
 M1 IBIAS IBIAS VSS VSS nfet_03v3 L=0.28u W=25u nf=1
@@ -47,8 +59,8 @@ M8 VDD UP net2 VDD pfet_03v3 L=0.28u W=2u nf=1
 
 
 * expanding   symbol:  libs/core_analog/cco/cco.sym # of pins=4
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/cco/cco.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/cco/cco.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/cco/cco.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/cco/cco.sch
 .subckt cco VDD VSS IBOSC OSCOUT
 *.PININFO VDD:I VSS:I IBOSC:I OSCOUT:O
 M1 out1_n out1_p net4 VSS nfet_03v3 L=0.28u W=20u nf=1
@@ -72,8 +84,8 @@ M12 IBOSC IBOSC net6 net6 pfet_03v3 L=0.28u W=20u nf=1
 
 
 * expanding   symbol:  libs/core_analog/ota_for_vco/ota_for_vco.sym # of pins=7
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/ota_for_vco/ota_for_vco.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/ota_for_vco/ota_for_vco.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/ota_for_vco/ota_for_vco.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/ota_for_vco/ota_for_vco.sch
 .subckt ota_for_vco IBKVCO VIN_N VIN_P OTA_OUT VSS VDD IBCEN
 *.PININFO IBKVCO:I VIN_N:I VIN_P:I OTA_OUT:O VSS:I VDD:I IBCEN:I
 M1 IBKVCO IBKVCO net4 net4 pfet_03v3 L=0.28u W=8u nf=1
@@ -100,8 +112,8 @@ M18 OTA_OUT net5 net10 VSS nfet_03v3 L=0.28u W=10u nf=1
 
 
 * expanding   symbol:  libs/core_analog/current_mirror/current_mirror.sym # of pins=3
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/current_mirror/current_mirror.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/current_mirror/current_mirror.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/current_mirror/current_mirror.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/current_mirror/current_mirror.sch
 .subckt current_mirror VDD IB_IN IB_OUT
 *.PININFO VDD:I IB_IN:I IB_OUT:O
 M4 IB_IN IB_IN VDD VDD pfet_03v3 L=4u W=48u nf=1
@@ -110,8 +122,8 @@ M7 IB_OUT IB_IN VDD VDD pfet_03v3 L=4u W=48u nf=1
 
 
 * expanding   symbol:  libs/core_analog/opamp/opamp.sym # of pins=6
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/opamp/opamp.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/opamp/opamp.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/opamp/opamp.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/opamp/opamp.sch
 .subckt opamp VDD VSS IB VOUT VIN_P VIN_N
 *.PININFO VDD:I VSS:I IB:I VOUT:O VIN_P:I VIN_N:I
 C1 VOUT net6 cap_mim_2f0fF c_width=34.32e-6 c_length=34.32e-6
@@ -131,8 +143,8 @@ M12 net5 IB VDD VDD pfet_03v3 L=0.28u W=3.2u nf=1
 
 
 * expanding   symbol:  libs/core_analog/sw_matrix/sw_matrix_25x14.sym # of pins=46
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x14.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x14.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x14.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x14.sch
 .subckt sw_matrix_25x14 VDD VSS RESET_N CLK CS_N DIN DOUT COL0 COL1 COL2 COL3 COL4 COL5 COL6 COL7 COL8 COL9 COL10 COL11 COL12
 + COL13 COL14 COL15 COL16 COL17 COL18 COL19 COL20 COL21 COL22 COL23 COL24 ROW0 ROW1 ROW2 ROW3 ROW4 ROW5 ROW6 ROW7 ROW8 ROW9 ROW10 ROW11
 + ROW12 ROW13
@@ -171,8 +183,8 @@ x17 COL15 COL0 COL20 COL5 COL10 VDD COL6 VSS COL11 COL1 COL21 COL16 COL22 COL2 C
 
 
 * expanding   symbol:  libs/core_analog/pfd/pfd.sym # of pins=6
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/pfd/pfd.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/pfd/pfd.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/pfd/pfd.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/pfd/pfd.sch
 .subckt pfd UP CLK_IN CLK_FB DOWN VSS VDD
 *.PININFO UP:O DOWN:O CLK_IN:I CLK_FB:I VDD:I VSS:I
 x1 VDD net1 CLK_IN UP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
@@ -182,8 +194,8 @@ x3 UP DOWN net1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__nand2_1
 
 
 * expanding   symbol:  libs/core_analog/scdac/scdac.sym # of pins=8
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/scdac/scdac.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/scdac/scdac.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/scdac/scdac.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/scdac/scdac.sch
 .subckt scdac VDD VSS RESET_N CLK DIN CS_N DOUT DAC_IOUT
 *.PININFO DAC_IOUT:O RESET_N:I CLK:I DIN:I CS_N:I VSS:I VDD:I DOUT:O
 x2 DAC_IOUT VSS VDD BIT8 BIT7 BIT6 BIT5 BIT4 BIT3 BIT2 BIT1 BIT0 cdac
@@ -200,8 +212,8 @@ x10 VDD VSS RESET_N CLK Q2 CS_N Q1 BIT1 sreg
 
 
 * expanding   symbol:  libs/core_analog/io_secondary/io_secondary_5p0.sym # of pins=4
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/io_secondary/io_secondary_5p0.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/io_secondary/io_secondary_5p0.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/io_secondary/io_secondary_5p0.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/io_secondary/io_secondary_5p0.sch
 .subckt io_secondary_5p0 VDD to_gate ASIG5V VSS
 
 
@@ -213,8 +225,8 @@ D2 VSS to_gate diode_nd2ps_06v0 area='10u * 10u ' pj='2*10u + 2*10u ' m=4
 
 
 * expanding   symbol:  libs/core_analog/sw_matrix/sw_matrix_25x1.sym # of pins=33
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x1.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x1.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x1.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_25x1.sch
 .subckt sw_matrix_25x1 COL15 COL0 COL20 COL5 COL10 VDD COL6 VSS COL11 COL1 COL21 COL16 COL22 COL2 COL17 COL12 RESET_N COL7 COL18
 + COL3 COL13 CLK COL8 COL23 COL19 CS_N COL14 COL24 COL9 COL4 DIN DOUT ROW
 *.PININFO VDD:I VSS:I RESET_N:I CLK:I CS_N:I DIN:I COL0:B COL1:B COL2:B COL3:B COL4:B ROW:B DOUT:O COL5:B COL6:B COL7:B COL8:B
@@ -231,8 +243,8 @@ x7 VDD VSS RESET_N1 CLK1 CS_N1 Q5 DOUT COL0 COL1 COL2 COL3 COL4 ROW sw_matrix_5x
 
 
 * expanding   symbol:  libs/core_analog/scdac/cdac.sym # of pins=12
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/scdac/cdac.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/scdac/cdac.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/scdac/cdac.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/scdac/cdac.sch
 .subckt cdac DAC_IOUT VSS VDD BIT8 BIT7 BIT6 BIT5 BIT4 BIT3 BIT2 BIT1 BIT0
 *.PININFO BIT8:I BIT7:I BIT6:I BIT5:I BIT4:I BIT3:I BIT2:I BIT1:I BIT0:I VDD:I VSS:I DAC_IOUT:O
 M8 64uA_REF 64uA_REF VSS VSS nfet_03v3 L=1u W=64u nf=1
@@ -283,8 +295,8 @@ x1 VDD VSS 64uA_REF bmr
 
 
 * expanding   symbol:  libs/core_analog/sreg/sreg.sym # of pins=8
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sreg/sreg.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sreg/sreg.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sreg/sreg.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sreg/sreg.sch
 .subckt sreg VDD VSS RESET_N CLK D CS_N Q OUT
 *.PININFO RESET_N:I CLK:I D:I CS_N:I VSS:I VDD:I Q:O OUT:O
 x11 net1 RESET_N CLK Q VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
@@ -295,8 +307,8 @@ x2 Q OUT CS_N net2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__mux2_2
 
 
 * expanding   symbol:  libs/core_analog/sw_matrix/sw_matrix_5x1.sym # of pins=13
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_5x1.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_5x1.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_5x1.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_5x1.sch
 .subckt sw_matrix_5x1 VDD VSS RESET_N CLK CS_N DIN DOUT COL_A COL_B COL_C COL_D COL_E ROW
 *.PININFO VDD:I VSS:I RESET_N:I CLK:I CS_N:I DIN:I COL_A:B COL_B:B COL_C:B COL_D:B ROW:B DOUT:O COL_E:B
 x1 VDD VSS RESET_N1 CLK1 DIN CS_N1 Q_E COL_E ROW sw_matrix_cell
@@ -311,8 +323,8 @@ x2 CS_N CS_N1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
 
 
 * expanding   symbol:  libs/core_analog/bmr/bmr.sym # of pins=3
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/bmr/bmr.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/bmr/bmr.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/bmr/bmr.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/bmr/bmr.sch
 .subckt bmr VDD VSS 64uA_OUT
 *.PININFO VDD:I VSS:I 64uA_OUT:O
 M3 net2 net1 net3 VSS nfet_03v3 L=1u W=10u nf=1
@@ -328,8 +340,8 @@ R2 VSS net4 VDD ppolyf_u_1k r_width=1e-6 r_length=2.61e-6
 
 
 * expanding   symbol:  libs/core_analog/sw_matrix/sw_matrix_cell.sym # of pins=9
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_cell.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_cell.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_cell.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/sw_matrix/sw_matrix_cell.sch
 .subckt sw_matrix_cell VDD VSS RESET_N CLK D CS_N Q COL ROW
 *.PININFO RESET_N:I CLK:I D:I CS_N:I VSS:I VDD:I Q:O COL:B ROW:B
 x14 VDD VSS COL net1 ROW net2 trans_gate
@@ -339,8 +351,8 @@ x4 VDD VSS RESET_N CLK D CS_N Q net2 sreg
 
 
 * expanding   symbol:  libs/core_analog/trans_gate/trans_gate.sym # of pins=6
-** sym_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/trans_gate/trans_gate.sym
-** sch_path: /foss/designs/03_super_long_wave/2026_sscs_gf180/designs/libs/core_analog/trans_gate/trans_gate.sch
+** sym_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/trans_gate/trans_gate.sym
+** sch_path: /Users/yutaka/Documents/01_proj/01_chipathon2026_c4/2026_sscs_gf180/designs/libs/core_analog/trans_gate/trans_gate.sch
 .subckt trans_gate VNW VPW A ENB Y EN
 *.PININFO EN:I ENB:I VNW:B VPW:B Y:B A:B
 M1 A ENB Y VNW pfet_03v3 L=0.28u W=60u nf=1
